@@ -1,0 +1,424 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{underscore}
+\usepackage[french, english]{babel}
+\inputencoding{utf8}
+\usepackage[left=2.5cm, right=2.5cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{times}
+\usepackage{tabularx}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\setlength{\parindent}{0pt}
+\usepackage{setspace}
+% \setstretch{1.5}
+\usepackage{amsthm}
+%\usepackage{gensymb}
+%\usepackage{microtype}
+%\usepackage{ragged2e}
+\usepackage{bbm}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amsfonts}
+\newtheorem{defi}{Définition}
+\newtheorem{prop}{Propriété}
+\newtheorem{hyp}{Hypothèse}
+\newtheorem{theo}{Théorème}
+\newtheorem{lem}{Lemme}
+\newtheorem{cas}{Cas}
+\usepackage{lmodern}
+\usepackage{verbatim}
+\usepackage{color}
+\usepackage{mathptmx}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{systeme}
+\definecolor{pythonkeyword}{RGB}{128,0,127}
+\definecolor{specialword}{RGB}{0,0,255}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=green, urlcolor=blue, breaklinks]{hyperref}
+\usepackage{underscore}
+\usepackage{booktabs}
+\usepackage{subcaption} 
+\usepackage{url}
+\usepackage{csquotes}
+\usepackage[backend=biber, style = numeric, sorting=none, giveninits=true,maxbibnames=99, language=english]{biblatex}
+% \addbibresource{references.bib}
+\lstset{
+language = Python,
+basicstyle = \ttfamily,
+frame = single,
+breaklines = true,
+tabsize = 2,
+keywordstyle=\color{pythonkeyword},
+morekeywords = {as, from, range, sample, FALSE, TRUE, cor, library, function, sapply, lapply, factor, colnames, rownames, data, frame, table, trunc, glm, rnorm, set.seed, seq, rep, ifelse, set, seed, length, NA, matrix, numeric, mean, which, legend, points, plot, col, pch, xlab, ylab, main, lwd, lty, cex, arr.ind, arr, ind, na, rm, optimize, exp, sqrt, pi, shapiro, test},
+identifierstyle=\color{specialword},
+rulecolor = \color{orange}, 
+frameround = tttt,
+showstringspaces=false,
+inputencoding = utf8,
+literate = {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {û}{{\^u}}1
+}
+\setlist{nosep}
+\sloppy
+\title{Supporting Information \\ Spatial Risk Modeling and Application to Infectious Diseases and Arbovirose Data}
+\author{Micheletson Julien \and Solym Mawaki Manou-Abi \and 
+Yousri Slaoui \and Julien Balicchi \and
+Bouchra Nasri
+\\}
+\begin{document}
+\maketitle
+
+\section*{Introduction}
+This document is dedicated to presenting all the elements that could not be included in the article \og{}Spatial risk modeling and application to infectious diseases and arbovirose data\fg{}. It will help in understanding and also in presenting a greater number of results regarding the modeling of notifiable infectious diseases in Mayotte.
+
+\section*{Results of the classification of municipalities/villages by sector}
+All classifications were carried out in four classes based on the results obtained on the first two main axes selected by Principal Component Analysis (PCA). The choice of four classes is motivated by the hypothesis that groupings (clusters) could appear depending on the geographical location of the municipalities or villages (North, South, East, or West). We present here the results of the three-sector analysis. The four-sector analysis was conducted in the same manner and is therefore not presented here. The code used to reproduce the analysis in this section is available at \href{https://github.com/MJG-97/Spatial-Risk-Modeling-for-PLOS}{GitHub}.
+
+\subsection*{Sociodemographic sector}
+The sociodemographic sector includes variables relating to housing characteristics (soil type : earth, concrete, tile; housing construction materials : sheet metal, wood, durable materials), household occupancy structure (average number of people per accommodation), as well as demographic and educational dynamics (total population and ratio of garbage bins present).
+
+The classification of villages/municipalities for the sociodemographic sector is presented in the figure \ref{fig:classe_village_commune_socio}.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_classe_village_commune_socio.pdf}
+    \caption{Spatial distribution of villages/municipalities with similar socio-demographic profiles.}
+    \label{fig:classe_village_commune_socio}
+\end{figure}
+ 
+\subsection*{Health sector}
+The health sector includes variables relating to reported cases of communicable diseases, including specific infectious diseases (diphtheria, hepatitis, leprosy, leptospirosis, dengue, malaria), collective foodborne illnesses (TIAC), as well as pathologies related to modes of transmission (waterborne diseases, vector-borne diseases, particularly those transmitted by mosquitoes, and diseases transmitted by contact).
+
+The classification of villages/municipalities for the health sector is presented in the figure \ref{fig:classe_village_commune_sante}.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_classe_village_commune_sante.pdf}
+    \caption{Spatial distribution of villages/municipalities with similar profiles from a health sector perspective.}
+    \label{fig:classe_village_commune_sante}
+\end{figure}
+
+
+\subsection*{Waterborne diseases sector}
+The waterborne diseases sector includes variables relating to reported cases of waterborne diseases, as well as environmental sanitation indicators, including the ratio of garbage bins present, which can influence hygiene conditions and the quality of living environment.
+
+The classification of villages/municipalities for the Waterborne diseases sector is presented in the figure \ref{fig:classe_village_commune_hydrique}.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_classe_village_commune_hydrique.pdf}
+    \caption{Spatial distribution of villages/communes with similar profiles in terms of waterborne diseases}
+\label{fig:classe_village_commune_hydrique}
+\end{figure}
+
+\section*{Hierarchical Bayesian model}
+As explained in the Materials and Methods section of the article, notifiable infectious diseases were modeled using as covariates the discriminant variables retained from the Principal Component Analysis (PCA), as presented in the table \ref{tab:variables discriminantes villages communes}. The modeling at the village level uses variables identified with the suffix \og{}\_village\fg{}, whereas the modeling at the commune level uses variables identified with the suffix \og{}\_commune\fg{}.
+
+\subsection*{Diphtheria}
+The number of diphtheria cases is modeled at the village level using a model containing only the intercept, which is not statistically significant (see tables \ref{tab:Diphterie_village}, \ref{tab:Diphterie_commune}). In other words, no explanatory variable is included to account for the variability in cases at this scale.
+
+In contrast, at the municipal level, the model includes the discriminant variable, which characterizes a low number of typhoid cases and proves to be statistically significant. The introduction of this variable leads to a sharp increase in the estimated risk at the municipal
+level.
+
+However, at the village level, the probability that the relative risk exceeds 1 remains strictly below 50\%, suggesting that the overall risk of diphtheria remains low at this scale.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_diph_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Diphtheria and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+\label{fig:RR_exc_diph_village_commune}
+\end{figure}
+
+\subsection*{Hepatitis A}
+The same methodology applied to Hepatitis A provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_hepa_village_commune}. Tables \ref{tab:hepa_village} and \ref{tab:hepa_commune} present the variables used to model Hepatitis A and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_hepa_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Hepatitis A and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_hepa_village_commune}
+\end{figure}
+
+\subsection*{Leprosy}
+The same methodology applied to Leprosy provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_lepre_village_commune}. Tables \ref{tab:lepre_village} and \ref{tab:lepre_commune} present the variables used to model Leprosy and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_lepre_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Leprosy and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_lepre_village_commune}
+\end{figure}
+
+
+\subsection*{Leptospirosis}
+The same methodology applied to Leptospirosis provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_lepto_village_commune}. Tables \ref{tab:lepto_village} and \ref{tab:lepto_commune} present the variables used to model Leptospirosis and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_lepto_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Leptospirosis and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_lepto_village_commune}
+\end{figure}
+
+\subsection*{TIAC}
+The same methodology applied to TIAC provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_tiac_village_commune}. Tables \ref{tab:tiac_village} and \ref{tab:tiac_commune} present the variables used to model TIAC and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_tiac_village_commune}
+    \caption{Spatial distribution of the posterior relative risk (RR) of TIAC and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_tiac_village_commune}
+\end{figure}
+
+
+\subsection*{Malaria}
+The same methodology applied to Malaria provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_palu_village_commune}. Tables \ref{tab:palu_village} and \ref{tab:palu_commune} present the variables used to model Malaria and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_palu_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Malaria and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_palu_village_commune}
+\end{figure}
+
+
+\subsection*{Dengue fever}
+The same methodology applied to Dengue fever provides the spatial distribution of the risk and the probability that this risk exceeds 1, as shown in Figure \ref{fig:RR_exc_dengue_village_commune}. Tables \ref{tab:dengue_village} and \ref{tab:dengue_commune} present the variables used to model Dengue fever and indicate whether they are statistically significant.
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\linewidth]{Figure_RR_exc_dengue_village_commune.pdf}
+    \caption{Spatial distribution of the posterior relative risk (RR) of Dengue fever and the posterior
+probability that RR exceeds 1 at the village and municipal level.}
+    \label{fig:RR_exc_dengue_village_commune}
+\end{figure}
+
+\section*{Appendix}
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.167 & 0.577 & -1.299 & 0.965\\
+\bottomrule
+\end{tabular}
+\label{tab:Diphterie_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -3.130 & 1.567 & -6.203 & -0.057\\
+vd.sante\_commune2 & 1.969 & 0.655 & 0.686 & 3.253\\
+\bottomrule
+\end{tabular}
+\label{tab:Diphterie_commune}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.601 & 0.154 & -0.903 & -0.298\\
+vd.sante\_village1 & 0.189 & 0.025 & 0.140 & 0.238\\
+\bottomrule
+\end{tabular}
+\label{tab:hepa_village}
+\end{table}
+
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.841 & 0.342 & -1.603 & -0.249\\
+vd.sante\_commune1 & 0.215 & 0.102 & 0.034 & 0.440\\
+\bottomrule
+\end{tabular}
+\label{tab:hepa_commune}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.830 & 0.522 & -1.853 & 0.193\\
+vd.sante\_village1 & 0.216 & 0.080 & 0.059 & 0.372\\
+\bottomrule
+\end{tabular}
+\label{tab:lepre_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.288 & 0.429 & -1.129 & 0.554\\
+vd.sante\_commune1 & 0.058 & 0.073 & -0.086 & 0.201\\
+\bottomrule
+\end{tabular}
+\label{tab:lepre_commune}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.110 & 0.148 & -0.401 & 0.181\\
+vd.sante\_village1 & 0.044 & 0.035 & -0.025 & 0.113\\
+\bottomrule
+\end{tabular}
+\label{tab:lepto_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.067 & 0.145 & -0.352 & 0.218\\
+vd.socio\_commune1 & 0.018 & 0.026 & -0.032 & 0.068\\
+\bottomrule
+\end{tabular}
+\label{tab:lepto_commune}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.084 & 0.408 & -0.884 & 0.717\\
+\bottomrule
+\end{tabular}
+\label{tab:tiac_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.083 & 0.408 & -0.884 & 0.717\\
+\bottomrule
+\end{tabular}
+\label{tab:tiac_commune}
+\end{table}
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.336 & 0.236 & -0.800 & 0.127\\
+vd.sante\_village2 & 0.277 & 0.083 & 0.114 & 0.441\\
+\bottomrule
+\end{tabular}
+\label{tab:palu_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.017 & 0.186 & -0.381 & 0.347\\
+\bottomrule
+\end{tabular}
+\label{tab:palu_commune}
+\end{table}
+
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.113 & 0.026 & -0.164 & -0.062\\
+vd.sante\_village1 & 0.067 & 0.040 & -0.011 & 0.145\\
+\bottomrule
+\end{tabular}
+\label{tab:dengue_village}
+\end{table}
+
+\begin{table}
+\caption{Fixed Effects from Bayesian Hierarchical Model (Municipalities)}
+\centering
+\begin{tabular}[t]{lrrrr}
+\toprule
+  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\midrule
+(Intercept) & -0.004 & 0.137 & -0.277 & 0.267\\
+vd.sante\_commune1 & -0.028 & 0.054 & -0.135 & 0.078\\
+\bottomrule
+\end{tabular}
+\label{tab:dengue_commune}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Interpretation guide for discriminant variables (villages and municipalities)}
+\label{tab:variables discriminantes villages communes}
+\begin{tabular}{p{5cm} p{8cm}}
+\toprule
+\textbf{Discriminant Variable} & \textbf{Interpretation} \\
+\midrule
+vd.socio\_village1 & villages characterized by modern housing and high population density \\
+vd.socio\_village2 &  villages characterized by ancient housing and high population density \\
+vd.sante\_village1 &  villages characterized by high overall disease\\
+vd.sante\_village2 &  villages characterized by vector-borne diseases (malaria) \\
+vd.hydrique\_village1 &  villages characterized by effective waste management and low typhoid risk 
+\\
+vd.hydrique\_village2 &  villages characterized by effective good number of garbage bin
+and high typhoid risk \\
+vd.socio\_commune1 &  Municipalities characterized by high population density and diverse housing types \\
+vd.socio\_commune2 & Municipalities characterized by effective waste management  \\
+vd.sante\_commune1 & Municipalities characterized by waterborne and contact diseases  \\
+vd.sante\_commune2 &  Municipalities characterized by low typhoid prevalence \\
+vd.hydrique\_commune1 &  villages characterized by effective waste management and low typhoid risk \\
+vd.hydrique\_commune2 &  villages characterized by effective good number of garbage bin
+and high typhoid risk\\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{document}
