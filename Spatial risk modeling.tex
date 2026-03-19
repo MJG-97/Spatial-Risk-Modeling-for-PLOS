@@ -75,9 +75,9 @@ Bouchra Nasri\textsuperscript{4\ddag}
 \textbf{1} Datascience Econometric Functional Data Analysis Africa
 \\
 \textbf{2} 
-Laboratoire de Mathématiques et Applications UMR 7348, CNRS, University of Poitiers, 86073 Poitiers, France
+Laboratoire de Mathématiques et Applications UMR 7348, CNRS, Université de Poitiers, 86073 Poitiers, France
 \\
-\textbf{3} Agence Régionale de Santé Mayotte, Mayotte
+\textbf{3} Agence Régionale de Santé de Mayotte, 97660, Mamoudzou, Mayotte, France
 \\
 \textbf{4} Département de médecine sociale et préventive, \'Ecole de Santé Publique de l'Université de Montréal, Montréal, Canada
 \\
@@ -163,11 +163,11 @@ We denote:
 \begin{itemize}
 \item $n$ the number of area,
 
-\item $Y_i$ the number of observed cases of a given disease in municipality $i$,
+\item $Y_i$ the number of observed cases of a given disease in area $i$,
 
-\item $E_i$ the number of expected cases in municipality $i$,
+\item $E_i$ the number of expected cases in area $i$,
 
-\item $\theta_i$ the relative risk associated with municipality $i$.
+\item $\theta_i$ the relative risk associated with area $i$.
 \end{itemize}
 
 We assume that, conditional on the relative risk $\theta_i$:
@@ -227,7 +227,7 @@ r^{(s)}_j =
 
 Before presenting the complete model, it is important to define the structure of the spatial effects.
 
-The term $u_i$ represents a structured spatial effect modeled using a Conditional Autoregressive Model (CAR \cite{gaetan_modelisation_2008}). In this context, the conditional distribution of $u_i$, given the other spatial effects, is written as:
+The term $u_i$ represents a structured spatial effect modeled using a Conditional Autoregressive Model (CAR \cite{gaetan_modelisation_2008}). In this context, the conditional distribution of $u_i$, given the other spatial effects, is written as :
 
 \begin{equation}
 u_i \mid u_{-i} \sim \mathcal{N}
@@ -293,7 +293,7 @@ L(Y \mid \Theta)
 \prod_{i=1}^{n}
 \frac{\left(E_i \exp(X_i^\top \beta + u_i + v_i)\right)^{Y_i}
 \exp\left(-E_i \exp(X_i^\top \beta + u_i + v_i)\right)}
-{Y_i!}.
+{Y_i !}.
 \end{equation}
 
 The joint posterior distribution of the parameters is written (see \cite{Boreux, Parent, gelman_bayesian_2013} for more details) :
@@ -348,7 +348,7 @@ This approach thus makes it possible to combine numerical efficiency and Bayesia
 
 \subsection*{Exceedance Probability}
 
-In a Bayesian framework, the excess probability of a parameter $\theta_i$ exceeding a threshold $c$ is defined as the posterior probability that this parameter exceeds this threshold, conditional on the observed data:
+In a Bayesian framework, the excess probability of a parameter $\theta_i$ exceeding a threshold $c$ is defined as the posterior probability that this parameter exceeds this threshold, conditional on the observed data,:
 
 \begin{equation}
 P(\theta_i > c \mid Y) = \int_{c}^{+\infty}
@@ -382,7 +382,7 @@ The covariates we used in our model weren't the first variables we looked at. In
 For each topic, we did a principal component analysis (PCA \cite{vaissie_factoshiny_2025}). This helped to cut down the number of dimensions and summarize the info from the starting variables, which were related. We kept only the important parts, using eigenvalues and how easy they were to understand. Then, we used these parts to do a hierarchical cluster analysis (HCA). This let us group towns into similar sets based on their profiles.
 
 \subsection*{Construction of synthetic discriminant variables}
-From combining PCA and HCA, we made new discriminant variables for each sector. These showed territorial setups, like towns with high health problems or lots of access to private doctors. We called these variable $vd.*$ (see Table (\ref{tab:variables discriminantes}, \ref{tab:variables discriminantes villages communes})). They're the covariates we used for the spatial model.
+From combining PCA and HCA, we made new discriminant variables for each sector. These showed territorial setups, like towns with high health problems or lots of access to private doctors. We called these variable $vd.*$ (see Table \ref{tab:variables discriminantes villages communes}). They're the covariates we used for the spatial model.
 
 \subsection*{Parsimonious covariate selection}
 Given the small number of spatial units relative to the number of discriminant variables, a parsimonious selection method was applied to reduce multicollinearity effects and avoid instability of estimates within the Bayesian hierarchical model estimated by INLA \cite{Moraga_P, Lindgren, Gomez}. The selection is based on an iterative strategy using linear correlation analysis :
@@ -397,160 +397,18 @@ We did this a bunch of times to get a final group of things that were closely re
 % Results and Discussion can be combined.
 \section*{Results and Discussion} \label{sec:Results and discussion}
 
-Initially, an analysis was conducted considering four data sectors available at the municipal level : sociodemographic conditions, health, water resources, and arboviruses. Aggregating data by municipality results in a significant loss of information. For example, the analysis highlights a very high risk (based on SMR) of contact-transmitted diseases in Bandraboua, but a more detailed study at the village level reveals that a village outside Bandraboua (Daoudzi) actually presents this high risk (see~\ref{fig:SMR_contact_village_commune}). This more precise method allows for clearer identification of at-risk areas. Therefore, a village-level analysis is proposed, grouping all available factors at this level. The main difference lies in the fact that the village-level analysis is based on three sectors : sociodemographic conditions, health, and water resources-using a limited number of variables. This methodological choice aims to retain only the variables available at both the municipal and village levels, thus enabling a consistent comparison between the analyses carried out at these two territorial levels. Once these three sectors are defined, the same methodology is applied.
+The analysis was conducted using data from three sectors : sociodemographic conditions, health, and water resources. These data were initially examined at the municipal level. However, aggregating information at this level may mask spatial heterogeneity within municipalities and lead to a loss of important local details.
 
-First, we applied the methodology based on the four sectors to three categories of diseases: typhoid, contact-transmitted diseases, and arboviruses. Second, we applied the methodology based on the three sectors to all notifiable contagious diseases considered in this study.
+To address this limitation, a village-level analysis was conducted by grouping all available variables at this scale. The analysis was based on the same three sectors : sociodemographic conditions, health, and water resources, using a limited number of variables. Only variables available at both the municipal and village levels were retained in order to ensure consistency and allow comparison between the two spatial scales.
 
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figure_SMR_contact_village_commune}
-    \caption{Comparison of municipal-level and village-level analyses highlighting differences in the spatial distribution of contact-transmitted disease risk based on SMR.}
-    \label{fig:SMR_contact_village_commune}
-\end{figure}
+This methodology was applied to all notifiable contagious diseases considered in the study. However, this section presents the results for three disease categories only : water-borne diseases, contact-transmitted diseases, and arboviruses.
 
-\subsection*{Four-sector analysis of typhoid fever, Contact-transmitted diseases, and arboviruses}
-\subsubsection*{Typhoid fever}
-The methodology applied to typhoid disease highlights that municipalities with important access to private specialist doctors are highly correlated with typhoid incidence (see Table~\ref{tab:typho_corr}). However, the Bayesian hierarchical model including these variables indicate that it is not statistically significant (see Table~\ref{tab:bayesian_typho_tab}). This suggests that important access to private specialist doctors do not significantly influence the risk of typhoid after adjustment for other covariates.
-
-The spatial distribution of the estimated relative risk for typhoid, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_typho}.
-
-
-\begin{table}[ht]
-\caption{Covariates significantly correlated with typhoid incidence}
-\centering
-\begin{tabular}[t]{lrrr}
-\toprule
-  & cas.hydrique & vd.hydrique3 & vd.sante2\\
-\midrule
-cas.hydrique & 1.000 & 0.731 & -0.668\\
-vd.hydrique3 & 0.731 & 1.000 & -0.568\\
-vd.sante2 & -0.668 & -0.568 & 1.000\\
-\bottomrule
-\end{tabular}
-\label{tab:typho_corr}
-\end{table}
-
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model}
-\centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -1.802 & 0.573 & -2.926 & -0.679\\
-vd.hydrique3 & 0.657 & 0.454 & -0.234 & 1.547\\
-vd.sante2 & -0.297 & 0.406 & -1.093 & 0.500\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_typho_tab}
-\end{table}
-
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figure_RR_exc_hydrique}
-    \caption{Spatial distribution of the posterior relative risk (RR) of typhoid and the posterior probability that RR exceeds 1 at the municipal level.}
-    \label{fig:RR_exc_typho}
-\end{figure}
-
-The estimated relative risk of typhoid in Koungou is about 5 to 6 times greater than in the reference population, with a 95\% credibility interval starting at (3.52, 9.44). The posterior probability that the relative risk exceeds 1 is greater than 80\%, indicating strong evidence of increased risk in this municipality. In contrast, the other municipalities have a posterior probability below 30\% that the relative risk exceeds 1, indicating no evidence of excess risk compared to the reference level. Compared with the risk suggested by the SMR in Figure~\ref{fig:SMR_typho}, which indicated a low risk in this municipality, these results show the impact of incorporating spatial structure into the model. Even if covariates are not statistically significant, accounting for spatial dependence changes the estimated risk distribution and can reveal areas of elevated risk that are not visible from the crude SMR.
-
-
-\subsubsection*{Contact-Transmitted diseases}
-The methodology applied to Contact-Transmitted diseases highlights that exposure to notifiable infectious diseases and strong access to medical services are highly correlated with Contact-Transmitted diseases incidence (see Table~\ref{tab:contact_corr}). However, the Bayesian hierarchical model including this variable indicates that it is not statistically significant (see Table~\ref{tab:bayesian_contact_tab}). This suggests that exposure to notifiable infectious diseases and strong access to medical services do not significantly influence the risk of Contact-Transmitted diseases after adjustment for other covariates.
-
-The spatial distribution of the estimated relative risk for Contact-Transmitted diseases, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_contact}.
-
-\begin{table}
-\caption{Covariates significantly correlated with contact disease incidence}
-\centering
-\begin{tabular}[t]{lrr}
-\toprule
-  & cas.contact & vd.sante1\\
-\midrule
-cas.contact & 1.000 & 0.963\\
-vd.sante1 & 0.963 & 1.000\\
-\bottomrule
-\label{tab:contact_corr}
-\end{tabular}
-\end{table}
-
-
-\begin{table}[ht]
-\caption{Fixed Effects from Bayesian Hierarchical Model}
-\centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -0.421 & 0.138 & -0.706 & -0.163\\
-vd.sante1 & 0.073 & 0.044 & -0.010 & 0.166\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_contact_tab}
-\end{table}
-
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figure_RR_exc_contact}
-    \caption{Spatial distribution of the posterior relative risk (RR) of Contact-Transmitted diseases and the posterior probability that RR exceeds 1 at the municipal level.}
-    \label{fig:RR_exc_contact}
-\end{figure}
-
-Municipalities like Bandraboua and Ouangani have about double the risk of contact-transmitted diseases compared to the average. In Tsingoni, the risk is about 1.14 times higher with a 95\% credibility interval of (0.66, 1.86), means we can't say for sure if the risk is actually higher there.
-
-However, the posterior probability that the relative risk exceeds 1 in this municipality is greater than 60\%, indicating moderate evidence of an elevated risk. In Mamoudzou, this exceedance probability exceeds 80\%, indicating strong evidence of increased risk. 
-
-Overall, the municipalities most at risk for contact-transmitted diseases are Mamoudzou, Bandraboua, Ouangani, and, to a lesser extent, Tsingoni.
-
-\subsubsection*{Arboviruses}
-The methodology applied to Arboviruses highlights that exposure to notifiable infectious diseases and strong access to medical services are highly correlated with arboviruses incidence (see Table~\ref{tab:moustique_corr}). However, the Bayesian hierarchical model including this variable indicates that it is not statistically significant (see Table~\ref{tab:bayesian_moustique_tab}). This suggests that exposure to notifiable infectious diseases and strong access to medical services do not significantly influence the risk of arboviruses after adjustment for other covariates.
-
-The spatial distribution of the estimated relative risk for arboviruses, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_moustique}.
-
-\begin{table}
-\caption{Covariates significantly correlated with arboviruses incidence}
-\centering
-\begin{tabular}[t]{lrr}
-\toprule
-  & cas.moustique & vd.sante1\\
-\midrule
-cas.moustique & 1.000 & 0.914\\
-vd.sante1 & 0.914 & 1.000\\
-\bottomrule
-\end{tabular}
-\label{tab:moustique_corr}
-\end{table}
-
-
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model}
-\centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -0.001 & 0.137 & -0.273 & 0.269\\
-vd.sante1 & -0.013 & 0.040 & -0.092 & 0.065\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_moustique_tab}
-\end{table}
-
-
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figure_RR_exc_moustique}
-    \caption{Spatial distribution of the posterior relative risk (RR) of arboviruses and the posterior probability that RR exceeds 1 at the municipal level.}
-    \label{fig:RR_exc_moustique}
-\end{figure}
-
-In Acoua, Bandrélé, Bandraboua, Bouéni, Chirongui, Kani-Kéli, Mtsamboro and Sada, the chance that the relative risk is over 1 is more than 90\%. This suggests a pretty good chance of a higher risk in these towns.
-
-On the other hand, Daoudzi and Pamandzi are around 50\%, so the risk is about the same whether it's above or below 1. This means there's a lot of doubt. There's no real proof of a higher or lower risk in these places.
-
-\subsection*{Three-Sector analysis of all notifiable contagious diseases}
-
-Although the methodology was applied to all notifiable contagious diseases, we present in this section the results for only three diseases : Water-borne, contact-transmitted and arboviruses.
+% \begin{figure}[ht!]
+%     \centering
+%     \includegraphics[width=0.8\linewidth]{Figure_SMR_contact_village_commune}
+%     \caption{Comparison of municipal-level and village-level analyses highlighting differences in the spatial distribution of contact-transmitted disease risk based on SMR.}
+%     \label{fig:SMR_contact_village_commune}
+% \end{figure}
 
 \subsubsection*{Water-borne diseases (hepatitis a, typhoid fever, malaria and leptospirosis)}
 The methodology applied to water-borne disease highlights that villages characterized by high overall disease are highly correlated with water-borne diseases incidence and Municipalities that characterized by water-borne and contact-transmitted diseases are highly correlated with water-borne diseases incidence. Moreover, the Bayesian hierarchical model including these variables indicate that it is statistically significant using village-level analysis and not statistically significant using municipality-level analysis (see Table~(\ref{tab:bayesian_hydrique1_village_tab}, \ref{tab:bayesian_hydrique1_commune_tab})). This suggests that villages characterized by high overall disease influence significantly the risk of water-borne disease after adjustment for other covariates. In simpler terms, it means that an increase in the number of notifiable disease cases at the village level leads to a higher risk of the event under study occurring. The coefficient estimated in the Poisson model is $\beta = 0.175$. Exponentially scaling this value gives $\exp{(0.175)} \approx 1.19$, indicating that the expected event rate is about $(1.19 - 1)*100 = 19\%$ higher in villages with high morbidity compared to those with low morbidity. The 95\% confidence interval for this estimate is between 10\% and 31\%.
@@ -705,33 +563,33 @@ In summary, this study shows that hierarchical Bayesian spatial modeling, combin
 \section*{Supporting information} 
 \label{sec:Supporting information}
 
-Additional materials, such as detailed methodological, supplementary figures and tables, and the complete R code used for the analyses, are available in the \href{https://github.com/MJG-97/Spatial-Risk-Modeling-for-PLOS}{GitHub} repository associated with this project. The repository ensures full reproducibility of the results presented in this study.
+Additional materials, such as supplementary figures and tables, and the complete R code used for the analyses, are available in the \href{https://github.com/MJG-97/Spatial-Risk-Modeling-for-PLOS}{GitHub} repository associated with this project. The repository ensures full reproducibility of the results presented in this study.
 
 \section*{Acknowledgments} \label{sec:Acknowledgments}
 We thank all of the people involved in this work. 
 
 \nolinenumbers
 \section*{Appendix}
-\begin{table}[htbp]
-\centering
-\caption{Interpretation guide for discriminant variables}
-\label{tab:variables discriminantes}
-\begin{tabular}{p{5cm} p{6cm}}
-\toprule
-\textbf{Discriminant Variable} & \textbf{Interpretation} \\
-\midrule
-vd.socio1 & Municipalities characterized by high health vulnerabilities. \\
-vd.socio2 & Municipalities with well-developed health infrastructures. \\
-vd.sante1 & Municipalities exposed to notifiable infectious diseases and benefiting from strong access to medical services. \\
-vd.sante2 & Municipalities with a high number of diphtheria cases (or a high number of typhoid cases when values are low). \\
-vd.hydrique1 & Municipalities with limited access to basic health infrastructure. \\
-vd.hydrique2 & Municipalities characterized by a high number of physiotherapists, dentists, and private nurses. \\
-vd.hydrique3 & Municipalities with a high number of typhoid cases and substantial access to private specialist doctors. \\
-vd.moustique1 & Municipalities with strong access to health specialists and a high number of vector diseases. \\
-vd.moustique2 & Municipalities benefiting from strong access to private specialist doctors. \\
-\bottomrule
-\end{tabular}
-\end{table}
+% \begin{table}[htbp]
+% \centering
+% \caption{Interpretation guide for discriminant variables}
+% \label{tab:variables discriminantes}
+% \begin{tabular}{p{5cm} p{6cm}}
+% \toprule
+% \textbf{Discriminant Variable} & \textbf{Interpretation} \\
+% \midrule
+% vd.socio1 & Municipalities characterized by high health vulnerabilities. \\
+% vd.socio2 & Municipalities with well-developed health infrastructures. \\
+% vd.sante1 & Municipalities exposed to notifiable infectious diseases and benefiting from strong access to medical services. \\
+% vd.sante2 & Municipalities with a high number of diphtheria cases (or a high number of typhoid cases when values are low). \\
+% vd.hydrique1 & Municipalities with limited access to basic health infrastructure. \\
+% vd.hydrique2 & Municipalities characterized by a high number of physiotherapists, dentists, and private nurses. \\
+% vd.hydrique3 & Municipalities with a high number of typhoid cases and substantial access to private specialist doctors. \\
+% vd.moustique1 & Municipalities with strong access to health specialists and a high number of vector diseases. \\
+% vd.moustique2 & Municipalities benefiting from strong access to private specialist doctors. \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
 
 \begin{table}[htbp]
 \centering
