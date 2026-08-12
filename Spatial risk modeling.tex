@@ -1,19 +1,49 @@
-\documentclass[12pt,letterpaper]{article}
+
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
 \usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
-\usepackage{pdflscape}
+
 \usepackage{inputenc}
+
 \usepackage{fontenc}
+\usepackage{pdflscape}
 \usepackage{times}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
 \usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
 \usepackage{changepage}
+
+% textcomp package and marvosym package for additional characters
 \usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
 \usepackage{cite}
-\usepackage[colorlinks=true, linkcolor=blue, citecolor=green, urlcolor=blue, breaklinks]{hyperref}
-\usepackage{nameref}
+
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
 \usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
 \usepackage[table]{xcolor}
+
+% array package and thick rules for tables
 \usepackage{array}
 \usepackage{booktabs}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
 \newlength\savedwidth
 \newcommand\thickcline[1]{%
   \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
@@ -21,17 +51,32 @@
   \noalign{\vskip\arrayrulewidth}%
   \noalign{\global\arrayrulewidth\savedwidth}%
 }
-\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
 \hline
 \noalign{\global\arrayrulewidth\savedwidth}}
+\newcommand{\highlight}[1]{\textcolor{red}{#1}}
+%\newcommand{\highlight}[1]{#1}
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
 \raggedright
-\setlength{\parindent}{0cm}
-\textwidth 5.25in 
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
 \textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
 \usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
 \renewcommand{\figurename}{Fig}
-% Use the PLoS provided BiBTeX style
-\bibliographystyle{plos2015}
+
+% Please use the included `plos2025.bst` as your BibTeX style
+\bibliographystyle{plos2025}
+
 % Remove brackets from numbering in List of References
 \makeatletter
 \renewcommand{\@biblabel}[1]{\quad#1.}
@@ -55,8 +100,73 @@
 \newcommand{\ipsum}{{\bf IPSUM}}
 %% END MACROS SECTION
 
+\usepackage{babel}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+%\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\setlength{\headheight}{27.023pt}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% Include all user-defined macros below
+
+
+
+%% END MACROS SECTION
+%\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,graphicx}
+\usepackage{subfigure}
+\usepackage{cite}
+\usepackage{xcolor} 
+\usepackage{lineno}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows, positioning, calc}
+\usepackage{ragged2e}
+\usepackage{booktabs} % for professional tables
+\usepackage{hyperref} % for clickable references
+%\usepackage[hyphens]{url}
+\usepackage{makecell} % in preamble
+\usepackage{longtable}
+\usepackage{multirow}
+\usetikzlibrary{shapes.geometric, arrows}
+\usepackage{arydshln} % add this in preamble
+\usepackage{pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{array} 
+\usepackage{color} 
+\allowdisplaybreaks
+\newcommand{\comment}[1]{\textcolor{red}{#1}}
+%\newcommand{\highlight}[1]{\textcolor{red}{#1}}
+% \newcommand{\highlight}[1]{#1}
+\usepackage[flushleft]{threeparttable} 
+% --- CUSTOM COMMAND FOR ENTRIES ---
+\newcommand{\contribution}[2]{%
+    \noindent\textbf{#1:} #2\par\vspace{0.3em}
+}
+
+
+
+
+
 \begin{document}
 \vspace*{0.2in}
+
 % Title must be 250 characters or less.
 \begin{flushleft}
 {\Large
@@ -66,13 +176,15 @@
 % Insert author names, affiliations and corresponding author email (do not include titles, positions, or degrees).
 \\
 Micheletson Julien\textsuperscript{1,2\Yinyang},
-Solym Mawaki Manou-Abi\textsuperscript{2\Yinyang},
-Yousri Slaoui\textsuperscript{2\Yinyang},
+Solym M. Manou-Abi\textsuperscript{1,2\Yinyang},
 Julien Balicchi\textsuperscript{3\ddag},
+Manting Wang \textsuperscript{4\ddag},
+Sophie Dabo \textsuperscript{5\ddag},
+Yousri Slaoui\textsuperscript{2\Yinyang},
 Bouchra Nasri\textsuperscript{4\ddag}
 \\
 \bigskip
-\textbf{1} Datascience Econometric Functional Data Analysis Africa
+\textbf{1} Datascience Econometric Functional Data Analysis Africa, 134 rue du Dragon, 59830, Wannehain, France
 \\
 \textbf{2} 
 Laboratoire de Mathématiques et Applications UMR 7348, CNRS, Université de Poitiers, 86073 Poitiers, France
@@ -81,547 +193,678 @@ Laboratoire de Mathématiques et Applications UMR 7348, CNRS, Université de Poi
 \\
 \textbf{4} Département de médecine sociale et préventive, \'Ecole de Santé Publique de l'Université de Montréal, Montréal, Canada
 \\
+\textbf{5} Laboratoire Paul Painlevé, UMR 8524, Université de Lille, CNRS, Cité Scientifique, 59655 Villeneuve-d'Ascq, France. 
+\\
 \bigskip
 \Yinyang These authors contributed equally to this work.
 
 \ddag These authors also contributed equally to this work.
-
-
-
 \end{flushleft}
+
 % Please keep the abstract below 300 words
-\section*{Abstract} \label{sec:Abstract}
-Knowing where infectious diseases pop up is super important, especially when you're dealing with small groups of people and not many cases. Things like the Standardized Mortality Ratio (SMR) can be all over the place and not really give you a clear idea of what's going on. This study uses a special method to get smoother and more accurate risk estimates for each town by using the Bayesian way.
 
-We tested this method with data from Mayotte, looking notifiable diseases like typhoid fever, contact-transmitted disease, malaria, dengue fever, etc.. After grouping areas based on what makes them similar, we picked the most helpful factors to keep the model steady. The Bayesian model considers different spatial things that might impact disease spread.
+% Please keep the abstract below 300 words
+\section*{Abstract}
+\label{sec:Abstract}
 
-The results show big differences between the basic SMR numbers and the smoothed estimates. Some towns have higher or lesser risks than the SMR shows, showing why it's important to think about how locations affect things. This method gives a strong way to figure out spatial risks in small areas and can support better choices for public health.
+Estimating infectious-disease risk at a small geographical scale presents several methodological challenges, including rare events, small populations, and a limited number of spatial units. Under these conditions, standardized morbidity ratios can be highly unstable and may reflect random variation rather than underlying disease risk. This study developed a framework for estimating municipal-level infectious-disease risk in Mayotte.
 
-\section*{Introduction} \label{sec:Introduction}
-Looking at spatial risk modeling is really important in today's spatial epidemiology. Often, public health groups need to find risky spots, share resources well, and create targeted plans. But, it can be hard statistically when there aren't many spatial areas and the numbers are low, which usually happens with rare or new contagious diseases.
+Data from the 17 municipalities of Mayotte were assembled across four domains: sociodemographic conditions, healthcare, water and sanitation, and arbovirus-related factors. Candidate covariates were standardized, and principal component analysis and hierarchical clustering were used to reduce dimensionality and characterize territorial profiles. Relative risks were subsequently estimated using hierarchical Bayesian spatial models incorporating spatially structured and unstructured random effects through the BYM2 parameterization. Posterior inference was conducted using integrated nested Laplace approximations. The framework was applied to waterborne, contact-transmitted, and vector-borne disease groups. Municipalities were classified as high risk when the posterior probability that their relative risk exceeded one was greater than 0.80, as low risk when this probability was less than 0.20, and as inconclusive otherwise.
 
-In the past, spatial risk was checked using the Standardized Mortality Ratio (SMR) \cite{Moraga_P, yartsev_standardised_nodate}, which is just the ratio of what was seen to what was expected. The SMR is easy to figure out and get, but it has some well-known problems. If an area has a small amount of people or rare things happening, the SMR can show wild numbers because of random changes instead of real high risk \cite{peterson_adjustment_2015}. Because of this, comparing towns directly can cause wrong ideas and bad public health decisions.
+No clear municipal-profile associations were identified for waterborne or vector-borne diseases. Three profiles were positively associated with contact-transmitted-disease risk, although the estimates were uncertain and should be interpreted descriptively. The posterior risk distributions revealed distinct geographical patterns: waterborne and contact-transmitted diseases showed overlapping concentrations of excess risk in northern and central Mayotte, whereas vector-borne diseases displayed a contrasting north--south pattern.
 
-To fix these problems, hierarchical Bayesian models have become a good choice \cite{catelan_hierarchical_2010, mikhaeil_hierarchical_2026, Moraga_P, morris_bayesian_2019, KevinRoss, lawson_bayesian_2018, Julian_Besag}. By modeling what's seen with a Poisson likelihood and adding random spatial things, these models settle risk numbers through shrinkage and spatial smoothing. They let you add explaining factors, think about spatial autocorrelation, and get help from nearby areas. This plan lowers the instability of local numbers while keeping important spatial things.
+The framework combines territorial profiling, spatial smoothing, covariate analysis, and posterior risk classification. It provides a reproducible approach for characterizing geographical variation and uncertainty in infectious-disease risk and for identifying municipalities warranting enhanced surveillance or further epidemiological investigation.
 
-Aside from the modeling plan, knowing and making helpful covariates is still key. In many real cases, the signs available are many, related, and all over the place. To cut things down, like with Principal Component Analysis (PCA), and then using hierarchical clustering can give a structured way to mix complex land info into variables that explain things. But, when there aren't many spatial areas, it's important to pick variables carefully to avoid multicollinearity and overfitting in hierarchical models.
+\section*{Introduction}
+\label{sec:Introduction}
 
-In this work, we're putting ourselves where spatial epidemiology, Bayesian hierarchical modeling, and cutting down multivariate data meet. We're sharing a clear way that mixes :
+Spatial epidemiology provides an important framework for describing the geographical distribution of diseases, investigating spatial variation in risk, and identifying areas that may warrant enhanced surveillance or targeted public-health investigation \cite{elliott2004spatial,ostfeld2005spatial}. At fine spatial scales, however, disease-risk estimation presents several methodological challenges. Small populations, low case counts, and substantial differences in territorial characteristics can produce highly unstable risk estimates, particularly for rare diseases \cite{lawson_bayesian_2018,beale2008methodologic,kelsall2002modeling}. Distinguishing genuine geographical differences from random variation is therefore a central problem in small-area disease mapping.
 
-\begin{enumerate}
-    \item Construction of synthetic territorial indicators via PCA and hierarchical clustering;
-    \item Parsimonious covariate selection based on correlation filtering;
-    \item Bayesian spatial modeling using structured and unstructured random effects estimated through INLA.
-\end{enumerate}
+Mayotte provides a particularly relevant setting for small-area infectious-disease risk modelling. This French overseas department comprises only 17 municipalities but is characterized by high population density and substantial geographical inequalities in housing conditions, access to running water and sanitation, waste management, and healthcare accessibility \cite{fugera2026water,charlier2022utility}. These conditions may influence both exposure to infectious diseases and the probability that infections are detected, diagnosed, and reported. Mayotte also experiences waterborne, contact-transmitted, and vector-borne infections, enabling the comparison of spatial risk patterns across different transmission pathways \cite{world2025cyclone,douchet2024climate}.
 
-This is used with town-level info from Mayotte for notifiable contagious diseases: water-borne diseases, contact-transmitted diseases, malaria, dengue fever, etc. This example gives a helpful start for small-area risk checking when there isn't much info and things change in the area.
+A commonly used measure in small-area disease mapping is the standardized morbidity ratio (SMR), which compares the observed number of health events in an area with the number expected from a reference population \cite{aylin1999national,macnab2002spatio,pascutto2000statistical}. Although the SMR is straightforward to calculate and interpret, it can be highly unstable when the expected number of events is small \cite{ocana2010common,quick2019rate}. Areas with similar underlying disease risks may consequently have substantially different SMR estimates because of random variation alone. Direct interpretation of unsmoothed SMRs may therefore provide a misleading representation of geographical disease risk \cite{Moraga_P,de2012bayesian}.
 
-This paper goes like this : First, we share the theory behind spatial disease risk modeling. Then, we tell about the info, how to make variables, and how to pick covariates. Then, we share and talk about the results of the Bayesian hierarchical models for each disease. Finally, we wrap up with how this helps with methods and public health.
+Hierarchical Bayesian spatial models provide a principled approach for addressing this problem \cite{banerjee2025hierarchical,lawson_bayesian_2018}. These models can incorporate measured territorial characteristics and unobserved geographical variation while borrowing information across neighbouring areas. This partial pooling can stabilize risk estimates in areas with small populations or sparse case counts. Spatial dependence is commonly represented using a conditional autoregressive prior, under which the spatial effect for a given municipality is informed by the effects estimated for neighbouring municipalities \cite{gaetan_modelisation_2008}. However, spatially smoothed estimates remain model-based summaries and may attenuate genuinely localized risk contrasts.
+
+The Besag--York--Molli\'e (BYM) framework combines a spatially structured effect with an unstructured area-specific effect \cite{besag_bayesian_1991}. In the original formulation, however, the contributions of these two components can be difficult to distinguish, and the interpretation of their associated variance parameters depends on the spatial graph. The scaled BYM2 reparameterization addresses these limitations by expressing the residual effect in terms of a total marginal precision and a mixing parameter controlling the relative contribution of spatially structured variation \cite{rieblerIntuitiveBayesianSpatial2016}. The mixing parameter \(\phi\in[0,1]\) represents the proportion of residual variance attributed to the spatially structured component.
+
+Hierarchical Bayesian spatial models can be estimated using Markov chain Monte Carlo methods \cite{andrieu2003introduction}. However, MCMC can be computationally demanding, and assessing convergence may be challenging in high-dimensional latent spatial models. Integrated nested Laplace approximations provide an efficient alternative for latent Gaussian models by approximating posterior marginal distributions without requiring conventional MCMC sampling \cite{martino2019integrated}. This approach is implemented in the R-INLA framework and is widely used in Bayesian spatial epidemiology.
+
+In addition to municipality-specific relative risks, Bayesian spatial models provide posterior exceedance probabilities, such as
+\[
+P(\mathrm{RR}_i>1\mid\boldsymbol{Y}),
+\]
+where \(\mathrm{RR}_i\) denotes the relative risk in municipality \(i\), and \(\boldsymbol{Y}\) denotes the observed disease data. These probabilities quantify the posterior evidence that municipal risk exceeds the reference value of one. They can therefore help distinguish municipalities with relatively strong evidence of excess or below-reference risk from those for which the available evidence remains inconclusive \cite{Moraga_P}. Exceedance probabilities are particularly useful when posterior mean relative risks alone do not adequately communicate the uncertainty associated with small case counts.
+
+In this study, we develop a reproducible framework for the small-area spatial analysis of infectious diseases in Mayotte. The analysis considers municipality-level data for three broad disease groups: waterborne diseases, including hepatitis A, typhoid fever, and leptospirosis; contact-transmitted diseases; and vector-borne diseases, including malaria and dengue fever. Grouping diseases makes it possible to examine broad transmission-related spatial patterns, although it may also obscure disease-specific processes.
+
+The framework consists of two complementary stages. First, principal component analysis and hierarchical clustering are used to summarize territorial characteristics, examine similarities among municipalities, and construct synthetic municipal profiles. Second, hierarchical Bayesian spatial models are fitted using INLA to estimate smoothed relative risks, evaluate associations between the municipal profiles and disease risk, account for residual spatially structured and unstructured heterogeneity, and calculate posterior probabilities of excess risk.
+
+The objectives are threefold: first, to estimate municipality-specific relative risks while accounting for spatially structured and unstructured heterogeneity; second, to identify municipalities with strong posterior evidence of excess or below-reference risk for each disease group; and third, to evaluate the extent to which the retained municipal profiles explain geographical variation in infectious-disease risk. More broadly, the study aims to provide a reproducible methodological framework for infectious-disease mapping in small-area, data-limited settings.
 
 
-\section*{Spatial disease risk modeling} \label{sec:Spatial disease risk modeling}
-Risk modeling for a disease is a central aspect of spatial epidemiology, especially when incidence is low \cite{lawson_bayesian_2018}.
+\section*{Materials and methods}
+\label{sec:methods}
 
-Classically, risk is estimated using the Standardized Mortality Ratio (SMR) \cite{Moraga_P}, which is the ratio between the number of observed cases ($Y$) and the number of expected case ($E$).
+\subsection*{Study area and disease data}
 
-For a geographic area $i$, the SMR is calculated as follows :
+
+The analysis was conducted at the municipal level in Mayotte, which comprises 17 municipalities. Reported case data were provided by the Department of Health Security and Health Emergencies (DéSUS) and covered the period from 2014 to 2022 \cite{ars_desus_insee}. Case counts were aggregated by municipality over the complete study period.
+
+Separate analyses were conducted for three disease groups. According to the classifications used by Santé publique France, some infections were included in more than one group because they can be transmitted through multiple pathways. The waterborne group comprised hepatitis A, typhoid fever, and leptospirosis. The contact-transmitted or foodborne group comprised leprosy, leptospirosis, hepatitis A, hepatitis B, diphtheria, listeriosis, and collective foodborne illness outbreaks. The vector-borne group comprised malaria and dengue fever.
+
+
+
+ 
+
+
+\subsection*{Expected cases and descriptive relative risk}
+
+For disease group \(g\) and municipality \(i=1,\ldots,n\), where \(n=17\), let \(Y_{ig}\) denote the observed number of reported cases and \(N_i\) the corresponding municipal population. Because the available data were not stratified by age or sex in the risk calculation, expected cases were calculated by internal indirect standardization using a single Mayotte-wide rate for each disease group.
+
+The reference rate for disease group \(g\) was calculated as
 
 \begin{equation}
-\text{SMR}_i = \frac{Y_i}{E_i}
+r_g^{(s)}
+=
+\frac{\sum_{i=1}^{n}Y_{ig}}
+     {\sum_{i=1}^{n}N_i},
+\label{eq:standard_rate}
+\end{equation}
+
+where the numerator is the total number of reported cases across the 17 municipalities and the denominator is the corresponding total population. The expected number of cases in municipality \(i\) was then
+
+\begin{equation}
+E_{ig}
+=
+N_i r_g^{(s)}.
+\label{eq:expected_cases}
+\end{equation}
+
+This calculation distributes the total number of observed cases among municipalities in proportion to their population sizes. It therefore assumes that, under the reference model, all municipalities have the same underlying disease rate.
+
+As an initial descriptive measure of municipal disease risk, the standardized morbidity ratio was calculated as
+
+\begin{equation}
+\mathrm{SMR}_{ig}
+=
+\frac{Y_{ig}}{E_{ig}}.
 \label{eq:SMR}
 \end{equation}
 
-It compares the observed number of deaths $Y_i$ to an expected number $E_i$, thus allowing us to assess whether mortality in a given group is higher or lower than expected. If $\text{SMR}_i > 1$, the observed cases exceed the expected cases (high risk). If $\text{SMR}_i < 1$, the observed cases are fewer than expected (low risk). 
+A value of \(\mathrm{SMR}_{ig}>1\) indicates that more cases were observed than expected under the Mayotte-wide reference rate, whereas a value of \(\mathrm{SMR}_{ig}<1\) indicates that fewer cases were observed than expected.
 
-This estimator is widely used but has significant limitations. In the case of small sample sizes or rare diseases, the SMR can produce unstable estimates with extreme values, which primarily reflect random variability rather than the actual risk \cite{Moraga_P}.
+Although the SMR is straightforward to interpret, the point estimate alone does not quantify statistical uncertainty or account for spatial dependence. In municipalities with small populations or low expected case counts, a small change in the observed number of cases can produce a large change in the SMR. Differences among municipal SMRs may therefore reflect random variability rather than genuine differences in underlying disease risk \cite{lawson_bayesian_2018,Moraga_P}. This limitation is particularly relevant in Mayotte because the analysis includes only 17 municipalities and several outcomes have small case counts.
 
-For example, studying the number of typhoid cases per municipality in Mayotte results in small sample sizes, making direct interpretation of SMRs difficult and unreliable (see figure~\ref{fig:SMR_typho}).
 
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Figure_SMR_typho}
-    \caption{Spatial distribution of Standardized Mortality Ratios (SMR) for typhoid cases across municipalities in Mayotte. Koungou exhibits a relatively higher SMR compared to other municipalities; however, its value remains below 1, indicating that the observed number of cases is still lower than expected.}
-    \label{fig:SMR_typho}
+
+To illustrate this limitation, Figure~\ref{fig:SMR_typho} presents the unsmoothed SMRs for typhoid fever across the municipalities of Mayotte. This example is included to motivate the use of spatial smoothing rather than to provide a substantive analysis of the geographical distribution of typhoid fever. Although Koungou had the largest number of reported cases, it did not have the largest standardized morbidity ratio. Some municipalities with fewer reported cases showed higher observed-to-expected ratios, illustrating that raw case counts and SMRs may lead to different impressions of municipal risk. Given the small numbers of reported typhoid cases, differences among municipal SMRs should not be interpreted directly as evidence of differences in the underlying disease risk.
+
+
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.7\linewidth]{Figure_SMR_hydrique1}
+\caption{Unsmoothed standardized morbidity ratios for typhoid fever across the 17 municipalities of Mayotte. }
+\label{fig:SMR_typho}
 \end{figure}
 
-To overcome these limitations, hierarchical Bayesian models can be used.
+Hierarchical Bayesian spatial models were consequently used to obtain smoothed estimates of municipal relative risk. These models quantify posterior uncertainty and allow information to be shared across neighbouring municipalities while retaining an unstructured municipality-specific component.
 
-These models provide smoothed estimates of relative risks by accounting for data variations and reducing random fluctuations.
+\subsection*{Explanatory variables and dimensionality reduction}
 
-\begin{itemize}
-\item incorporating structured and unstructured random effects
-\item incorporating relevant explanatory covariates
-\item borrowing information from geographically neighboring areas
-\end{itemize}
+Municipal-level variables were assembled from four domains: sociodemographic conditions, healthcare-related characteristics, water-related conditions, and vector-related factors. Because several variables within each domain measured related municipal characteristics, dimensionality reduction was performed before fitting the Bayesian spatial models.
 
-\subsection*{Hierarchical Bayesian modeling}
-This approach reduces the instability of local estimates while preserving the spatial structure of the phenomenon under study. The model is defined as follows :
+The original variables were standardized to have mean zero and unit variance. Principal component analysis (PCA) was then applied separately within each domain to reduce collinearity and identify the principal dimensions of variation among the municipalities \cite{vaissie_factoshiny_2025}. Two components were retained for the sociodemographic domain, two for the healthcare domain, three for the water-related domain, and two for the vector-related domain.
 
-Let $I$ be the set of area (municipalities, villages, or other) in the region under study, with $i = 1, \cdots, n$.
+Hierarchical cluster analysis was subsequently performed on the retained PCA scores to identify groups of municipalities with similar territorial profiles \cite{zhang2017hierarchical}. The cluster analysis was used to support the interpretation of the principal components. The standardized PCA scores, rather than the cluster memberships, were included as continuous explanatory variables in the Bayesian spatial models.
 
-We denote:
-\begin{itemize}
-\item $n$ the number of area,
-
-\item $Y_i$ the number of observed cases of a given disease in area $i$,
-
-\item $E_i$ the number of expected cases in area $i$,
-
-\item $\theta_i$ the relative risk associated with area $i$.
-\end{itemize}
-
-We assume that, conditional on the relative risk $\theta_i$:
-
+For municipality \(i\), let
 \begin{equation}
-Y_i \mid \theta_i \sim \mathcal{P}(E_i \theta_i),
+\boldsymbol{Z}_i
+=
+(Z_{i1},\ldots,Z_{ip})^\top,
+\qquad p=9,
+\label{eq:covariate_vector}
+\end{equation}
+denote the vector of standardized PCA scores. Because the scores have mean zero and unit variance, a one-unit increase in \(Z_{ij}\) corresponds to a one-standard-deviation increase in component \(j\).
+
+For ease of presentation, short profile labels were assigned to the retained components. These labels summarize the municipal characteristics associated with higher values of each component. The correspondence between the mathematical notation, manuscript labels, and variable names used in R is presented in Table~\ref{tab:municipal_profiles}. The labels provide descriptive summaries of the multivariate profiles and should not be interpreted as causal effects.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\caption{Municipal profile variables included in the Bayesian spatial models.}
+\label{tab:municipal_profiles}
+\begin{tabular}{p{0.5cm}p{3.5cm}p{2.2cm}p{4.6cm}}
+\toprule
+\textbf{Label} & \textbf{Profile name} & \textbf{R variable} &
+\textbf{Interpretation of higher scores} \\
+\midrule
+
+SD1 &
+Dense-settlement profile &
+\texttt{vd.socio1} &
+Higher population density and greater diversity of housing types. \\
+
+SD2 &
+Waste-management profile &
+\texttt{vd.socio2} &
+More effective municipal waste-management conditions. \\
+
+H1 &
+Waterborne/contact-disease profile &
+\texttt{vd.sante1} &
+A higher reported burden of waterborne and contact-transmitted diseases. \\
+
+H2 &
+Low-typhoid profile &
+\texttt{vd.sante2} &
+A lower reported burden of typhoid fever. \\
+
+W1 &
+Waste-management/low-typhoid profile &
+\texttt{vd.hydrique1} &
+More effective waste management and a lower reported burden of typhoid fever. \\
+
+W2 &
+Waste-bin/high-typhoid profile &
+\texttt{vd.hydrique2} &
+Greater availability of waste bins and a higher reported burden of typhoid fever. \\
+
+W3 &
+Typhoid/specialist-access profile &
+\texttt{vd.hydrique3} &
+A higher reported burden of typhoid fever and greater access to private medical specialists. \\
+
+V1 &
+Vector-disease/specialist-access profile &
+\texttt{vd.moustique1} &
+A higher reported burden of vector-borne diseases and greater access to medical specialists. \\
+
+V2 &
+Private-specialist-access profile &
+\texttt{vd.moustique2} &
+Greater access to private medical specialists. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+The resulting vector \(\boldsymbol{Z}_i\) was included as the fixed-effect covariate vector in each Bayesian spatial model. The coefficient associated with \(Z_{ij}\) therefore describes the adjusted association between a one-standard-deviation increase in the corresponding municipal profile score and the logarithm of municipal relative risk.
+
+
+\subsection*{Bayesian spatial risk model}
+
+A separate Bayesian spatial model was fitted for each disease group. The standardized municipal profile scores described above were included as fixed effects. Spatially structured and spatially unstructured effects were included to account for residual municipal variation not explained by these profiles.
+
+Conditional on the municipality-specific relative risk \(\theta_i\), the observed number of cases was assumed to follow a Poisson distribution:
+\begin{equation}
+Y_i\mid\theta_i
+\sim
+\operatorname{Poisson}(E_i\theta_i).
 \label{eq:PoissonModel}
 \end{equation}
-
-where $\mathcal{P}$ denotes the Poisson distribution. The relative risk $\theta_i$ measures the difference between the number of observed cases and the number of expected cases. A value $\theta_i > 1$ indicates an excess risk, while a value $\theta_i < 1$ indicates a risk deficit \cite{Moraga_P}.
-
-To obtain smoothed estimates, we use a hierarchical Bayesian model \cite{Moraga_P} :
-
+The conditional expectation is therefore
 \begin{equation}
-\log(\theta_i) = \beta_0 + \sum_{j=1}^{p} \beta_j z_{ij} + u_i + v_i,
+\mathbb{E}(Y_i\mid\theta_i)
+=
+E_i\theta_i.
+\end{equation}
+Using a logarithmic link function,
+\begin{equation}
+\log\left\{
+\mathbb{E}(Y_i\mid\theta_i)
+\right\}
+=
+\log(E_i)+\log(\theta_i),
+\end{equation}
+where \(\log(E_i)\) was included as an offset. A value of \(\theta_i>1\) indicates risk above the reference level, whereas \(\theta_i<1\) indicates risk below the reference level.
+
+The logarithm of relative risk was modelled as
+\begin{equation}
+\eta_i
+\equiv
+\log(\theta_i)
+=
+\alpha
++
+\boldsymbol{Z}_i^\top\boldsymbol{b}
++
+\xi_i,
+\label{eq:linear_predictor}
+\end{equation}
+where \(\alpha\) is the intercept, \(\boldsymbol{Z}_i\) is the vector of standardized municipal profile scores, \(\boldsymbol{b}=(b_1,\ldots,b_p)^\top\) is the corresponding vector of fixed-effect coefficients, and \(\xi_i\) is the combined BYM2 residual effect. Equivalently,
+\begin{equation}
+\boldsymbol{Z}_i^\top\boldsymbol{b}
+=
+\sum_{j=1}^{p}b_jZ_{ij}.
 \end{equation}
 
-where :
+Because the profile scores were standardized, \(\exp(b_j)\) represents the multiplicative change in relative risk associated with a one-standard-deviation increase in profile \(j\), conditional on the remaining profiles and the BYM2 residual effect. A positive value of \(b_j\) indicates that higher profile scores are associated with higher disease risk, whereas a negative value indicates an inverse association.
 
-\begin{itemize}
-\item $\beta_0$ is the intercept,
-
-\item $\beta_j$ are the coefficients associated with the covariates $z_{ij}$,
-
-\item $u_i$ represents the structured spatial effect,
-
-\item $v_i$ represents the unstructured spatial effect.
-\end{itemize}
-
-The expected number of cases $E_i$ is calculated as follows \cite{Moraga_P}:
-
+The combined residual effect was specified using the BYM2 parameterization:
 \begin{equation}
-E_i = \sum_{j=1}^{m} r^{(s)}_j n^{(i)}_j,
-\end{equation}
-
-where:
-
-\begin{itemize}
-\item $m$ is the number of groups (e.g., age groups),
-
-\item $r^{(s)}_j$ is the case rate in group $j$ of the standard population,
-
-\item $n^{(i)}_j$ is the size of group $j$ in population $i$.
-
-\end{itemize}
-
-with
-
-\begin{equation}
-r^{(s)}_j =
-\frac{\text{number of cases in group } j \text{ of the standard population}}
-{\text{population of group } j \text{ in the standard population}}.
-\end{equation}
-
-
-\subsection*{Parameter Estimation}
-
-Before presenting the complete model, it is important to define the structure of the spatial effects.
-
-The term $u_i$ represents a structured spatial effect modeled using a Conditional Autoregressive Model (CAR \cite{gaetan_modelisation_2008}). In this context, the conditional distribution of $u_i$, given the other spatial effects, is written as :
-
-\begin{equation}
-u_i \mid u_{-i} \sim \mathcal{N}
+\xi_i
+=
+\frac{1}{\sqrt{\tau}}
 \left(
-\frac{1}{m_i} \sum_{j \sim i} u_j,
-\frac{\sigma_u^2}{m_i}
+\sqrt{\phi}\,u_i^*
++
+\sqrt{1-\phi}\,v_i
 \right),
+\label{eq:BYM2}
 \end{equation}
+where \(u_i^*\) is the scaled spatially structured effect, \(v_i\) is the spatially unstructured effect, \(\tau>0\) is the overall precision parameter, and \(\phi\in[0,1]\) controls the relative contribution of the spatially structured component. The quantity \(1/\sqrt{\tau}\) determines the overall scale of the combined residual effect. Values of \(\phi\) close to one indicate that most residual variation is spatially structured, whereas values close to zero indicate that residual variation is predominantly unstructured.
 
-where:
-
-\begin{itemize}
-\item $j \sim i$ means that region $j$ is adjacent to region $i$,
-\item $u_{-i}$ denotes the vector of spatial effects for all areas except $i$,
-
-\item $m_i$ is the number of neighbors of area $i$,
-
-\item $\tau_u = \sigma_u^{-2}$ is the spatial precision parameter.
-\end{itemize}
-
-This formulation reflects the principle of local dependence : the conditional mean of $u_i$ is equal to the average of the effects of neighboring regions.
-
-In matrix formulation, let $W$ be the binary adjacency matrix and $D = \mathrm{diag}(m_1,\dots,m_n)$ the diagonal degree matrix. The precision matrix associated with the vector $u$ is then given by \cite{Pavani} :
-
+The spatially structured effect was defined using the municipal adjacency graph. Let \(A=(a_{ij})\) denote the \(n\times n\) binary adjacency matrix, where
 \begin{equation}
-Q = D - W.
+a_{ij}
+=
+\begin{cases}
+1, & \text{if municipalities \(i\) and \(j\) share a geographical boundary},\\
+0, & \text{otherwise}.
+\end{cases}
+\label{eq:adjacency_matrix}
 \end{equation}
-
-This matrix $Q$ is singular \cite{besag_bayesian_1991}, which characterizes the intrinsic CAR model.
-
-The terms $v_i$ represent unstructured effects that are independent and identically distributed according to a normal distribution:
-
+By definition, \(a_{ii}=0\). Let
 \begin{equation}
-v_i \sim \mathcal{N}(0,\tau_v^{-1}),
+m_i
+=
+\sum_{j=1}^{n}a_{ij}
+\end{equation}
+denote the number of neighbours of municipality \(i\), and define
+\begin{equation}
+D
+=
+\operatorname{diag}(m_1,\ldots,m_n).
+\end{equation}
+The intrinsic conditional autoregressive precision matrix was
+\begin{equation}
+Q
+=
+D-A.
+\label{eq:ICAR_precision}
 \end{equation}
 
-where $\tau_v$ is the precision parameter associated with the unstructured effect. The effects $v_i$ are assumed to be independent of each other and independent of the spatially structured effects $u_i$.
+Let \(\boldsymbol{u}=(u_1,\ldots,u_n)^\top\) denote the spatially structured effect before scaling. The matrix \(Q\) penalizes differences between neighbouring effects because
+\begin{equation}
+\boldsymbol{u}^{\top}Q\boldsymbol{u}
+=
+\sum_{i<j}
+a_{ij}(u_i-u_j)^2.
+\label{eq:spatial_penalty}
+\end{equation}
+Consequently, neighbouring municipalities are encouraged to have similar spatial effects, whereas large differences between neighbouring municipalities are penalized.
 
-\vspace{0.3cm}
-The complete model is then written as:
+The matrix \(Q\) is singular because adding the same constant to every element of \(\boldsymbol{u}\) does not change the pairwise differences in Equation~\eqref{eq:spatial_penalty}. An identifiability constraint is therefore required to distinguish the spatially structured effect from the model intercept.
+
+For the BYM2 parameterization, \(Q\) was rescaled to obtain the scaled precision matrix \(Q_*\). Let
+\begin{equation}
+\boldsymbol{u}^*
+=
+(u_1^*,\ldots,u_n^*)^\top
+\end{equation}
+denote the corresponding scaled spatial effect. The scaling standardizes the generalized marginal variance of the structured effect, allowing \(\tau\) and \(\phi\) to be interpreted independently of the particular structure of the municipal adjacency graph.
+
+The scaled spatial effect was assigned an ICAR prior:
+\begin{equation}
+\boldsymbol{u}^*
+\sim
+\operatorname{ICAR}(Q_*),
+\qquad
+\boldsymbol{1}^{\top}\boldsymbol{u}^*=0.
+\label{eq:ICAR}
+\end{equation}
+Equivalently, on the constrained subspace,
+\begin{equation}
+\boldsymbol{u}^*
+\mid
+\boldsymbol{1}^{\top}\boldsymbol{u}^*=0
+\sim
+\mathcal{N}\left(
+\boldsymbol{0},
+Q_*^+
+\right),
+\label{eq:structured_gaussian}
+\end{equation}
+where \(Q_*^+\) denotes the Moore--Penrose generalized inverse of \(Q_*\). If the municipal adjacency graph contains more than one connected component, the scaling and identifiability constraints are applied separately within each component.
+
+The spatially unstructured effects were assumed to be independent and identically distributed:
+\begin{equation}
+v_i
+\overset{\mathrm{iid}}{\sim}
+\mathcal{N}(0,1),
+\qquad i=1,\ldots,n.
+\label{eq:unstructured_effect}
+\end{equation}
+Equivalently,
+\begin{equation}
+\boldsymbol{v}
+=
+(v_1,\ldots,v_n)^\top
+\sim
+\mathcal{N}\left(
+\boldsymbol{0},
+I_n
+\right),
+\label{eq:unstructured_gaussian}
+\end{equation}
+where \(I_n\) is the \(n\times n\) identity matrix.
+
+Combining the observation model, fixed effects, and BYM2 residual structure, the complete model was
 \begin{equation}
 \begin{cases}
-Y_i \mid \beta,u,v \sim \mathcal{P}\left(E_i \exp(X_i^\top \beta + u_i + v_i)\right), & i = 1,\dots,n, \\
-u \sim \mathcal{N}(0,\tau_u^{-1}Q^+), \\
-v \sim \mathcal{N}(0,\tau_v^{-1}I),
-\end{cases}
-\end{equation}
-
-where $Q^+$ denotes the 
-pseudo-inverse of the precision matrix $Q$. The parameters to be estimated are :
-
-\begin{equation}
-\Theta = (\beta, u, v, \tau_u, \tau_v).
-\end{equation}
-
-\subsection*{Likelihood and Posterior Distribution}
-
-The conditional likelihood of the data is given by :
-
-\begin{equation}
-L(Y \mid \Theta)
+Y_i\mid\alpha,\boldsymbol{b},\xi_i
+\sim
+\operatorname{Poisson}
+\left[
+E_i
+\exp\left(
+\alpha+\boldsymbol{Z}_i^\top\boldsymbol{b}+\xi_i
+\right)
+\right], \\[3mm]
+\xi_i
 =
-\prod_{i=1}^{n}
-\frac{\left(E_i \exp(X_i^\top \beta + u_i + v_i)\right)^{Y_i}
-\exp\left(-E_i \exp(X_i^\top \beta + u_i + v_i)\right)}
-{Y_i !}.
+\dfrac{1}{\sqrt{\tau}}
+\left(
+\sqrt{\phi}\,u_i^*
++
+\sqrt{1-\phi}\,v_i
+\right), \\[3mm]
+\boldsymbol{u}^*
+\sim
+\operatorname{ICAR}(Q_*),
+\qquad
+\boldsymbol{1}^{\top}\boldsymbol{u}^*=0, \\[2mm]
+\boldsymbol{v}
+\sim
+\mathcal{N}\left(
+\boldsymbol{0},
+I_n
+\right).
+\end{cases}
+\label{eq:complete_model}
 \end{equation}
 
-The joint posterior distribution of the parameters is written (see \cite{Boreux, Parent, gelman_bayesian_2013} for more details) :
-
+The collection of unknown quantities was
 \begin{equation}
-\pi(\Theta \mid Y)
-\propto
-L(Y \mid \Theta)
-\pi(u \mid \tau_u)
-\pi(v \mid \tau_v)
-\pi(\beta)
-\pi(\tau_u)
-\pi(\tau_v),
+\boldsymbol{\Theta}
+=
+\left(
+\alpha,
+\boldsymbol{b},
+\boldsymbol{u}^*,
+\boldsymbol{v},
+\tau,
+\phi
+\right).
 \end{equation}
 
-where $\pi(\cdot)$ denotes the prior distributions.
+\subsection*{Bayesian inference and posterior risk classification}
 
-\subsection*{Estimation Methods}
-
-The estimation of the parameters of a hierarchical Bayesian model can be performed using several approaches.
-
-
-Markov Chain Monte Carlo (MCMC) methods constitute the reference approach for Bayesian inference. These methods allow sampling from the joint posterior distribution of parameters. Among the most commonly used algorithms are Gibbs sampling \cite{besag_bayesian_1991}, the Metropolis-Hastings algorithm, and Hamiltonian Monte Carlo (HMC) \cite{brooks_2011_handbook}. These methods offer great flexibility and provide asymptotically exact estimates of posterior distributions. However, they have a high computational cost, and chain convergence can be difficult to diagnose in high-dimensional models, especially in a spatial context.
-
-An alternative is Empirical Bayes, which involves estimating hyperparameters by marginal likelihood maximization and then conditionally estimating individual parameters \cite{carlin_bayes_1998}. This approach is faster than MCMC methods, but it treats hyperparameters as fixed, which can lead to an underestimation of overall uncertainty.
-
-Finally, the Integrated Nested Laplace Approximation (INLA) \cite{Lindgren} is a numerical method particularly well-suited to models with Gaussian latent effects. It directly approximates the posterior marginal distributions of the parameters of interest without resorting to MCMC simulations. INLA offers several advantages :
-
-\begin{enumerate}
-\item high execution speed, even for high-dimensional spatial models ;
-
-\item direct acquisition of posterior marginal distributions and credibility intervals ;
-
-\item efficient handling of singular precision matrices, typical of CAR models ;
-
-\item accuracy comparable to MCMC methods, empirically validated in the literature \cite{Lindgren,Gomez}.
-\end{enumerate}
-
-For our spatial hierarchical model, we use the INLA approximation via the R-INLA package. This choice is motivated by :
-
-\begin{enumerate}
-\item simplicity of implementation ;
-
-\item computational speed for high-dimensional spatial data ;
-
-\item the ability to directly obtain posterior marginal distributions and credibility intervals for all parameters ;
-
-\item the good accuracy of the results, demonstrated by comparison with MCMC approaches \cite{Lindgren}.
-\end{enumerate}
-
-This approach thus makes it possible to combine numerical efficiency and Bayesian rigor, while remaining suitable for practical implementation in a spatial modeling context.
-
-\subsection*{Exceedance Probability}
-
-In a Bayesian framework, the excess probability of a parameter $\theta_i$ exceeding a threshold $c$ is defined as the posterior probability that this parameter exceeds this threshold, conditional on the observed data,:
-
+The analysis used the default prior distributions implemented in R-INLA. The fixed-effect coefficients were assigned independent Gaussian priors:
 \begin{equation}
-P(\theta_i > c \mid Y) = \int_{c}^{+\infty}
-\pi(\theta_i \mid Y)\, d\theta_i,
+b_j
+\sim
+\mathcal{N}(0,1000),
+\qquad j=1,\ldots,p,
+\label{eq:fixed_effect_prior}
+\end{equation}
+while a flat prior was assigned to the intercept \(\alpha\).
+
+The BYM2 component was assigned the default penalized-complexity priors implemented in R-INLA. For the overall residual standard deviation
+\begin{equation}
+\sigma_\xi
+=
+\frac{1}{\sqrt{\tau}},
+\end{equation}
+the prior satisfied
+\begin{equation}
+P(\sigma_\xi>1)=0.01.
+\end{equation}
+For the mixing parameter \(\phi\), the prior satisfied
+\begin{equation}
+P(\phi<0.5)=0.5.
 \end{equation}
 
-where $\pi(\theta_i \mid Y)$ denotes the posterior marginal distribution of $\theta_i$ obtained via the INLA approximation.
+Posterior marginal distributions were approximated using the Integrated Nested Laplace Approximation implemented in R-INLA. For municipality \(i\), the relative risk was obtained as
+\begin{equation}
+\theta_i
+=
+\exp\left(
+\alpha+\boldsymbol{Z}_i^\top\boldsymbol{b}+\xi_i
+\right).
+\label{eq:posterior_relative_risk}
+\end{equation}
+Posterior means and 95\% credible intervals were obtained for the fixed-effect coefficients, BYM2 hyperparameters, and municipality-specific relative risks.
 
-In our application, the parameter $\theta_i$ represents the relative risk associated with zone $i$. The threshold chosen is $c=1$, because a value of 1 corresponds to a risk identical to the reference level. Thus :
+Evidence of excess risk was summarized using the posterior exceedance probability
+\begin{equation}
+p_i
+=
+P(\theta_i>1\mid\boldsymbol{Y}),
+\label{eq:exceedance_probability}
+\end{equation}
+where \(\boldsymbol{Y}=(Y_1,\ldots,Y_n)^\top\). A municipality was classified as having strong posterior evidence of excess risk when
+\begin{equation}
+p_i>0.80.
+\end{equation}
+It was classified as having strong posterior evidence of below-reference risk when
+\begin{equation}
+p_i<0.20,
+\end{equation}
+which is equivalent to
+\[
+P(\theta_i<1\mid\boldsymbol{Y})>0.80.
+\]
+Municipalities with
+\begin{equation}
+0.20\leq p_i\leq0.80
+\end{equation}
+were classified as having inconclusive posterior evidence of departure from the reference risk.
 
-\begin{itemize}
-\item $\theta_i > 1$ indicates an excess of risk in zone $i$;
+Because INLA uses deterministic numerical approximations rather than posterior sampling, MCMC-specific convergence diagnostics were not applicable.
 
-\item $\theta_i < 1$ indicates a risk deficit;
+\section*{Results}
+\label{sec:Results}
 
-\item $\theta_i = 1$ corresponds to the absence of an effect.
-\end{itemize}
+\subsection*{Waterborne diseases}
 
+Table~\ref{tab:waterborne_results} presents the posterior summaries of the fixed-effect coefficients from the BYM2 model for waterborne diseases. None of the 95\% credible intervals for the municipal-profile coefficients excluded zero. The available data therefore did not provide strong evidence of an association between the retained municipal profiles and waterborne-disease risk after accounting for residual spatial and unstructured heterogeneity.
 
-Within the framework of the INLA approximation, this probability is calculated by numerical integration of the posterior marginal distributions. It helps identify areas with a high probability of excess risk. In practice, a decision threshold (for example 80\%) can be used to classify areas as having a significantly high risk.
-
-\section*{Materials and methods} \label{sec:Materials and methods}
-
-\subsection*{Data}
-The analyzed data concern the number of observed cases for different categories of infectious diseases, notably water-borne diseases, contact-transmitted diseases, malaria, dengue fever, diphtheria, leptospirosis, etc. in Mayotte, at the municipal and/or village level, with a total of 17 municipalities and 72 villages.
-
-\subsection*{Candidate covariates}
-The covariates we used in our model weren't the first variables we looked at. Instead, we created variables for each sector. For the municipal-level analysis, they were based on things like socio-demographics, health, water stuff, and how exposed people were to vectors. For the village-level analysis, they were based on socio-demographics, health, and water-related factors.
-
-\subsection*{Dimensionality reduction and classification}
-For each topic, we did a principal component analysis (PCA \cite{vaissie_factoshiny_2025}). This helped to cut down the number of dimensions and summarize the info from the starting variables, which were related. We kept only the important parts, using eigenvalues and how easy they were to understand. Then, we used these parts to do a hierarchical cluster analysis (HCA). This let us group towns into similar sets based on their profiles.
-
-\subsection*{Construction of synthetic discriminant variables}
-From combining PCA and HCA, we made new discriminant variables for each sector. These showed territorial setups, like towns with high health problems or lots of access to private doctors. We called these variable $vd.*$ (see Table \ref{tab:variables discriminantes villages communes}). They're the covariates we used for the spatial model.
-
-\subsection*{Parsimonious covariate selection}
-Given the small number of spatial units relative to the number of discriminant variables, a parsimonious selection method was applied to reduce multicollinearity effects and avoid instability of estimates within the Bayesian hierarchical model estimated by INLA \cite{Moraga_P, Lindgren, Gomez}. The selection is based on an iterative strategy using linear correlation analysis :
-
-\begin{enumerate}
-    \item Pearson correlation coefficients were calculated between the number of observed cases and each discriminant variable. Only variables with an absolute correlation greater than 0.6 were retained. Among these variables, the one with the highest absolute correlation with the target variable was chosen first.
-    \item Correlations between this retained variable and the other candidate variables were examined. Any variable with an absolute correlation greater than 0.6 with a variable already selected was discarded to reduce informational redundancy.
-\end{enumerate}
-
-We did this a bunch of times to get a final group of things that were closely related to what we were looking at, but not closely related to each other. This way, we made sure things were both well-explained and steady, which is important when you don't have a lot of area to test. It cuts down on things being too related, which could mess up our results or make them hard to figure out. Keep in mind that doing this might mean we miss some stuff, so the final guesses we have about risk should be taken lightly because of this.
-
-% Results and Discussion can be combined.
-\section*{Results and Discussion} \label{sec:Results and discussion}
-
-The analysis was conducted using data from three sectors : sociodemographic conditions, health, and water resources. These data were initially examined at the municipal level. However, aggregating information at this level may mask spatial heterogeneity within municipalities and lead to a loss of important local details.
-
-To address this limitation, a village-level analysis was conducted by grouping all available variables at this scale. The analysis was based on the same three sectors : sociodemographic conditions, health, and water resources, using a limited number of variables. Only variables available at both the municipal and village levels were retained in order to ensure consistency and allow comparison between the two spatial scales.
-
-This methodology was applied to all notifiable contagious diseases considered in the study. However, this section presents the results for three disease categories only : water-borne diseases, contact-transmitted diseases, and arboviruses.
-
-% \begin{figure}[ht!]
-%     \centering
-%     \includegraphics[width=0.8\linewidth]{Figure_SMR_contact_village_commune}
-%     \caption{Comparison of municipal-level and village-level analyses highlighting differences in the spatial distribution of contact-transmitted disease risk based on SMR.}
-%     \label{fig:SMR_contact_village_commune}
-% \end{figure}
-
-\subsubsection*{Water-borne diseases (hepatitis a, typhoid fever, malaria and leptospirosis)}
-The methodology applied to water-borne disease highlights that villages characterized by high overall disease are highly correlated with water-borne diseases incidence and Municipalities that characterized by water-borne and contact-transmitted diseases are highly correlated with water-borne diseases incidence. Moreover, the Bayesian hierarchical model including these variables indicate that it is statistically significant using village-level analysis and not statistically significant using municipality-level analysis (see Table~(\ref{tab:bayesian_hydrique1_village_tab}, \ref{tab:bayesian_hydrique1_commune_tab})). This suggests that villages characterized by high overall disease influence significantly the risk of water-borne disease after adjustment for other covariates. In simpler terms, it means that an increase in the number of notifiable disease cases at the village level leads to a higher risk of the event under study occurring. The coefficient estimated in the Poisson model is $\beta = 0.175$. Exponentially scaling this value gives $\exp{(0.175)} \approx 1.19$, indicating that the expected event rate is about $(1.19 - 1)*100 = 19\%$ higher in villages with high morbidity compared to those with low morbidity. The 95\% confidence interval for this estimate is between 10\% and 31\%.
-
-The spatial distribution of the estimated relative risk for water-borne disease, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_hydrique1_village_commune}.
+The largest negative posterior mean was observed for the dense-settlement profile (SD1), with a coefficient of \(-2.469\) and a 95\% credible interval from \(-4.992\) to \(0.076\). The largest positive posterior mean was observed for the vector-disease/specialist-access profile (V1), with a coefficient of \(1.805\) and a 95\% credible interval from \(-7.048\) to \(10.412\). The coefficient for the waste-management/low-typhoid profile (W1) was also positive, with a posterior mean of \(1.070\) and a 95\% credible interval from \(-0.610\) to \(2.823\). However, these intervals included zero and were relatively wide, indicating considerable uncertainty regarding the direction and magnitude of the associations.
 
 
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+
+\begin{table}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
+\small
+\caption{Posterior summaries of the fixed-effect coefficients from the BYM2 model for waterborne diseases. Coefficients are reported on the log-relative-risk scale.}
+\label{tab:waterborne_results}
+\begin{tabular}{p{5.5cm}crr}
 \toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\textbf{Municipal profile} &
+\textbf{Posterior mean} &
+\multicolumn{2}{c}{\textbf{95\% credible interval}} \\
+\cmidrule(lr){3-4}
+& & \textbf{Lower} & \textbf{Upper} \\
 \midrule
-(Intercept) & -0.409 & 0.134 & -0.685 & -0.158\\
-vd.sante\_village1 & 0.175 & 0.045 & 0.092 & 0.271\\
+Intercept                              & -0.345 &  -0.577 & -0.119 \\
+Dense-settlement profile (SD1)         & -2.469 & -4.992 &  0.076 \\
+Waste-management profile (SD2)         & -0.412& -1.390 &  0.618 \\
+Waterborne/contact-disease profile (H1)&  0.124 & -6.791 &  7.168 \\
+Low-typhoid profile (H2)               & -0.527  & -1.913 &  0.908 \\
+Waste-management/low-typhoid profile (W1)
+                                       &  1.070 & -0.610 &  2.823 \\
+Waste-bin/high-typhoid profile (W2)    & -0.215  & -1.224 &  0.817 \\
+Typhoid/specialist-access profile (W3) & -0.219 & -0.721 &  0.285 \\
+Vector-disease/specialist-access profile (V1)
+                                       &  1.805  & -7.048 & 10.412 \\
+Private-specialist-access profile (V2) & -0.003  & -0.577 &  0.545 \\
 \bottomrule
 \end{tabular}
-\label{tab:bayesian_hydrique1_village_tab}
 \end{table}
 
-\begin{table}
+Posterior mean relative risks and exceedance probabilities showed a clear geographical pattern across Mayotte (Figure~\ref{fig:waterborne_risk}). Strong posterior evidence of excess risk was concentrated in the north-central municipalities of Bandraboua, Koungou, Tsingoni, Mamoudzou, and Ouangani. In contrast, several municipalities in western and southern Mayotte showed strong posterior evidence of below-reference risk. Municipalities that did not meet either posterior-evidence threshold were classified as having inconclusive evidence.
 
-\caption{Fixed Effects from Bayesian Hierarchical Model (municipalities)}
+\begin{figure}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -0.231 & 0.105 & -0.440 & -0.029\\
-vd.sante\_commune1 & 0.070 & 0.043 & -0.011 & 0.162\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_hydrique1_commune_tab}
-\end{table}
-
-\begin{figure}[ht!]
-    \centering
-\includegraphics[width=\linewidth]{Figure_RR_exc_hydrique1_village_commune}
-    \caption{Spatial distribution of the posterior relative risk (RR) of water-borne and the posterior
-probability that RR exceeds 1 at the village and municipal level.}
-    \label{fig:RR_exc_hydrique1_village_commune}
+\includegraphics[width=0.8\linewidth]{Figure_RR_exc_hydrique1.pdf}
+\caption{Spatial distribution of waterborne-disease risk estimated using the BYM2 model. Panel (a) presents the posterior mean municipality-specific relative risk, panel (b) presents the posterior exceedance probability \(p_i=P(\mathrm{RR}_i>1\mid\boldsymbol{Y})\), and panel (c) presents the resulting posterior risk classification. Municipalities were classified as high risk when \(p_i>0.80\), low risk when \(p_i<0.20\), and inconclusive when \(0.20\leq p_i\leq0.80\). Areas for which estimates were unavailable are shown as missing.}
+\label{fig:waterborne_risk}
 \end{figure}
 
-This result shows the difference between village-level and municipal-level analyses. For example, the municipal-level analysis shows that the entire municipality of Koungou has more than 80\% risk of contracting the waterborne disease. In contrast, the village-level analysis shows that only one village within Koungou exhibits this level of risk. This finer-scale analysis allows for a more precise identification of high-risk hotspots.
 
-\subsubsection*{Contact-transmitted diseases}
 
-The methodology applied to contact-transmitted disease highlights that villages characterized by high overall disease are highly correlated with contact-transmitted diseases incidence and Municipalities that characterized by water-borne and contact-transmitted diseases are highly correlated with contact-transmitted diseases incidence. Moreover, the Bayesian hierarchical model including these variables indicate that it is statistically significant using village-level analysis and not statistically significant using municipality-level analysis (see Table~(\ref{tab:bayesian_contact_village_tab}, \ref{tab:bayesian_contact_commune_tab})). This suggests that villages characterized by high overall disease influence significantly the risk of contact-transmitted disease after adjustment for other covariates. In simpler terms, it means that an increase in the number of notifiable disease cases at the village level leads to a higher risk of the event under study occurring. The coefficient estimated in the Poisson model is $\beta = 0.238$. Exponentially scaling this value gives $\exp{(0.238)} \approx 1.27$, indicating that the expected event rate is about  $27\%$ higher in villages with high morbidity compared to those with low morbidity. The 95\% confidence interval for this estimate is between 14\% and 44\%.
+\subsection*{Contact-transmitted diseases}
 
-The spatial distribution of the estimated relative risk for contact-transmitted disease, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_contact_village_commune}.
+Table~\ref{tab:contact_results} presents the posterior summaries of the fixed-effect coefficients from the BYM2 model for contact-transmitted diseases. The 95\% credible intervals for the waterborne/contact-disease profile (H1), low-typhoid profile (H2), and waste-management/low-typhoid profile (W1) excluded zero, although the lower credible limit for H2 was very close to zero.
 
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+\begin{table}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
+\small
+\caption{Posterior summaries of the fixed-effect coefficients from the BYM2 model for contact-transmitted diseases. Coefficients are reported on the log-relative-risk scale.}
+\label{tab:contact_results}
+\begin{tabular}{p{5.5cm}crr}
 \toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\textbf{Municipal profile} &
+\textbf{Posterior mean} &
+\multicolumn{2}{c}{\textbf{95\% credible interval}} \\
+\cmidrule(lr){3-4}
+& & \textbf{Lower} & \textbf{Upper} \\
 \midrule
-(Intercept) & -0.632 & 0.178 & -1.008 & -0.305\\
-vd.sante\_village1 & 0.238 & 0.060 & 0.129 & 0.364\\
+Intercept                              & -0.643 &   -0.965 & -0.332 \\
+Dense-settlement profile (SD1)         & -1.660 &   -4.904 &  1.586 \\
+Waste-management profile (SD2)         &  0.852 &  -0.486 &  2.218 \\
+Waterborne/contact-disease profile (H1)& 10.508 &   1.375 & 19.781 \\
+Low-typhoid profile (H2)               &  1.855 &   0.006 &  3.738 \\
+Waste-management/low-typhoid profile (W1)
+                                       &  2.303 &    0.109 &  4.570 \\
+Waste-bin/high-typhoid profile (W2)    & -0.079 &   -1.261 &  1.124 \\
+Typhoid/specialist-access profile (W3) &  0.325 & -0.271 &  0.932 \\
+Vector-disease/specialist-access profile (V1)
+                                       & -10.801 & -22.722 &  0.930 \\
+Private-specialist-access profile (V2) & -0.470 &   -1.127 &  0.152 \\
 \bottomrule
 \end{tabular}
-\label{tab:bayesian_contact_village_tab}
 \end{table}
 
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model (municipalities)}
+The posterior mean coefficient for H1 was positive at \(10.508\), with a 95\% credible interval from \(1.375\) to \(19.781\). Positive associations were also observed for H2, with a posterior mean of \(1.855\) and a 95\% credible interval from \(0.006\) to \(3.738\), and for W1, with a posterior mean of \(2.303\) and a 95\% credible interval from \(0.109\) to \(4.570\).
+
+Higher scores for these municipal profiles were therefore associated with higher contact-transmitted-disease risk, conditional on the remaining profiles and the BYM2 residual effect. However, several estimates were accompanied by wide credible intervals, particularly those for H1 and V1. Their magnitudes should therefore be interpreted cautiously given the small number of municipalities and the number of variables included in the model.
+
+
+
+The spatial pattern for contact-transmitted diseases was relatively localized (Figure~\ref{fig:contact_risk}). Strong posterior evidence of excess risk was observed in Bandraboua, Tsingoni, Mamoudzou, and Ouangani. By contrast, several northern, western, and southern municipalities showed strong posterior evidence of below-reference risk, including M'Tsamboro, Acoua, M'Tsangamouji, Koungou, Sada, and Bouéni. The remaining municipalities were classified as inconclusive or had missing estimates.
+
+\begin{figure}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -0.427 & 0.138 & -0.711 & -0.168\\
-vd.sante\_commune1 & 0.120 & 0.066 & -0.002 & 0.261\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_contact_commune_tab}
-\end{table}
-
-
-\begin{figure}[ht!]
-    \centering
-\includegraphics[width=\linewidth]{Figure_RR_exc_contact_village_commune}
-    \caption{Spatial distribution of the posterior relative risk (RR) of Contact-transmitted and the posterior
-probability that RR exceeds 1 at the village and municipal level.}
-    \label{fig:RR_exc_contact_village_commune}
+\includegraphics[width=0.8\linewidth]{Figure_RR_exc_contact.pdf}
+\caption{Spatial distribution of contact-transmitted-disease risk estimated using the BYM2 model. Panel (a) presents the posterior mean municipality-specific relative risk, panel (b) presents the posterior exceedance probability \(p_i=P(\mathrm{RR}_i>1\mid\boldsymbol{Y})\), and panel (c) presents the resulting posterior risk classification. Municipalities were classified as high risk when \(p_i>0.80\), low risk when \(p_i<0.20\), and inconclusive when \(0.20\leq p_i\leq0.80\). Areas for which estimates were unavailable are shown as missing.}
+\label{fig:contact_risk}
 \end{figure}
 
-\subsubsection*{Arboviruses (Malaria and dengue fever)}
-The methodology applied to arboviruse disease highlights that villages characterized by high overall disease are highly correlated with arboviruse diseases incidence and Municipalities that characterized by water-borne and contact-transmitted diseases are highly correlated with arboviruse diseases incidence. Moreover, the Bayesian hierarchical model including these variables indicate that it is statistically significant using village-level analysis and not statistically significant using municipality-level analysis (see Table~(\ref{tab:bayesian_moustique_village_tab}, \ref{tab:bayesian_moustique_commune_tab})). This suggests that villages characterized by high overall disease influence significantly the risk of arboviruse disease after adjustment for other covariates. In simpler terms, it means that an increase in the number of notifiable disease cases at the village level leads to a higher risk of the event under study occurring. The coefficient estimated in the Poisson model is $\beta = 0.086$. Exponentially scaling this value gives $\exp{(0.086)} \approx 1.09$, indicating that the expected event rate is about  $9\%$ higher in villages with high morbidity compared to those with low morbidity. The 95\% confidence interval for this estimate is between 2\% and 19\%.
+\subsection*{Vector-borne diseases}
 
-The spatial distribution of the estimated relative risk for arboviruse disease, as well as the posterior probability that the risk exceeds 1, are presented in Figure~\ref{fig:RR_exc_moustique_village_commune}.
+Table~\ref{tab:vector_results} presents the posterior summaries of the fixed-effect coefficients from the BYM2 model for vector-borne diseases. All 95\% credible intervals included zero. The available data therefore did not provide strong evidence of an association between the retained municipal profiles and vector-borne-disease risk after accounting for residual spatial and unstructured heterogeneity.
 
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model (villages)}
+
+\begin{table}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
+\small
+\caption{Posterior summaries of the fixed-effect coefficients from the BYM2 model for vector-borne diseases. Coefficients are reported on the log-relative-risk scale.}
+\label{tab:vector_results}
+\begin{tabular}{p{5.5cm}crr}
 \toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
+\textbf{Municipal profile} &
+\textbf{Posterior mean} &
+\multicolumn{2}{c}{\textbf{95\% credible interval}} \\
+\cmidrule(lr){3-4}
+& & \textbf{Lower} & \textbf{Upper} \\
 \midrule
-(Intercept) & -0.111 & 0.026 & -0.162 & -0.061\\
-vd.sante\_village1 & 0.086 & 0.043 & 0.002 & 0.170\\
+Intercept                              & -0.002 &-0.155 &  0.149 \\
+Dense-settlement profile (SD1)         & -0.846 &  -2.549 &  0.851 \\
+Waste-management profile (SD2)         & -0.160 & -0.908 &  0.581 \\
+Waterborne/contact-disease profile (H1)& -1.220 & -6.735 &  4.261 \\
+Low-typhoid profile (H2)               & -0.589 &  -1.805 &  0.570 \\
+Waste-management/low-typhoid profile (W1)
+                                       & -0.448 &  -1.791 &  0.903 \\
+Waste-bin/high-typhoid profile (W2)    & -0.087 & -0.800 &  0.634 \\
+Typhoid/specialist-access profile (W3) &  0.112 &  -0.343 &  0.563 \\
+Vector-disease/specialist-access profile (V1)
+                                       &  2.437 & -4.283 &  9.213 \\
+Private-specialist-access profile (V2) &  0.406 &  -0.150 &  0.975 \\
 \bottomrule
 \end{tabular}
-\label{tab:bayesian_moustique_village_tab}
 \end{table}
 
-\begin{table}
-\caption{Fixed Effects from Bayesian Hierarchical Model (municipalities)}
+
+The largest positive posterior mean was observed for the vector-disease/specialist-access profile (V1), with a coefficient of \(2.437\) and a 95\% credible interval from \(-4.283\) to \(9.213\). The coefficient for the private-specialist-access profile (V2) was also positive, with a posterior mean of \(0.406\) and a 95\% credible interval from \(-0.150\) to \(0.975\). Because both intervals included zero, these estimates should be interpreted as uncertain rather than as evidence of established associations.
+
+
+Posterior mean relative risks and exceedance probabilities also varied geographically for vector-borne diseases (Figure~\ref{fig:vector_risk}). Strong posterior evidence of excess risk was observed in the northern municipalities of M'Tsamboro, Acoua, and Bandraboua and in several southern municipalities, including Sada, Bouéni, Chirongui, Bandrélé, and Kani-Kéli. In contrast, much of central Mayotte showed strong posterior evidence of below-reference risk. This north--south pattern differed from the predominantly northern and central concentration observed for waterborne and contact-transmitted diseases. Dzaoudzi and Pamandzi were classified as having inconclusive evidence.
+
+\begin{figure}[!ht]
 \centering
-\begin{tabular}[t]{lrrrr}
-\toprule
-  & Estimate & Std. Error & 2.5 \% & 97.5 \%\\
-\midrule
-(Intercept) & -0.001 & 0.137 & -0.272 & 0.269\\
-vd.sante\_commune1 & -0.026 & 0.058 & -0.141 & 0.090\\
-\bottomrule
-\end{tabular}
-\label{tab:bayesian_moustique_commune_tab}
-\end{table}
-
-\begin{figure}[ht!]
-    \centering
-    \includegraphics[width=\linewidth]{Figure_RR_exc_moustique_village_commune}
-    \caption{Spatial distribution of the posterior relative risk (RR) of arboviruses and the posterior
-probability that RR exceeds 1 at the village and municipal level.}
-    \label{fig:RR_exc_moustique_village_commune}
+\includegraphics[width=0.8\linewidth]{Figure_RR_exc_moustique.pdf}
+\caption{Spatial distribution of vector-borne-disease risk estimated using the BYM2 model. Panel (a) presents the posterior mean municipality-specific relative risk, panel (b) presents the posterior exceedance probability \(p_i=P(\mathrm{RR}_i>1\mid\boldsymbol{Y})\), and panel (c) presents the resulting posterior risk classification. Municipalities were classified as high risk when \(p_i>0.80\), low risk when \(p_i<0.20\), and inconclusive when \(0.20\leq p_i\leq0.80\). Areas for which estimates were unavailable are shown as missing.}
+\label{fig:vector_risk}
 \end{figure}
 
-\section*{Conclusion} 
-\label{sec:Conclusion}
 
-This study presents a practical framework for small-area spatial risk modeling of infectious diseases. It focuses on data from municipalities and villages in Mayotte. Given the small population sizes, varied territorial profiles, and low case counts, basic indicators like the Standardized Mortality Ratio (SMR) often yield unstable and misleading estimates.
 
-We first merged dimensionality reduction and territorial profiling using principal component analysis (PCA) and hierarchical clustering, afterwards careful covariate selection to reduce multicollinearity, and finally hierarchical Bayesian spatial modeling. We used structured and unstructured random effects estimated through INLA to create a clear approach suitable for limited epidemiological settings.
+\section*{Discussion}
+\label{sec:discussion}
 
-The findings reveal several important points.
+This study demonstrates how hierarchical Bayesian spatial modelling can support infectious-disease risk estimation in a small-area setting characterized by small populations, rare events, and few geographical units. By combining spatially structured and unstructured residual effects, the BYM2 model borrows information across neighbouring municipalities and produces smoothed relative-risk estimates with explicit measures of uncertainty. Although this borrowing of information can stabilize estimates, it may also attenuate genuinely localized risk contrasts. The resulting estimates should therefore be interpreted as model-based summaries of municipal risk rather than directly observed disease rates.
 
-First, including spatial dependence significantly changes the estimated distribution of relative risks compared to basic SMR-based maps. In many cases, municipalities considered low-risk under the SMR framework show higher posterior probabilities of excess risk when we account for spatial structure. This highlights the benefit of integrating information from neighboring areas and measuring uncertainty through posterior exceedance probabilities $P(RR > 1)$.
+For waterborne diseases, none of the municipal-profile coefficients had a 95\% credible interval that excluded zero. This absence of clear statistical evidence does not imply that water, sanitation, housing, and waste-management conditions are unimportant. Previous studies in Mayotte found that most sporadic typhoid cases occurred among people living in substandard housing without direct access to drinking water or adequate sanitation \cite{de2010typhoide}. Such exposures may vary substantially within municipalities and may therefore be poorly represented by municipality-level synthetic variables. The concentration of posterior waterborne-disease risk in northern and central Mayotte, including Mamoudzou, is broadly consistent with the historical occurrence of typhoid in this area. However, this comparison remains descriptive because the present outcome combines several waterborne diseases and may cover a different observation period.
 
-Second, the scale of analysis is crucial. Municipal-level models often showed non-significant covariate effects, while village-level analyses indicated significant associations for waterborne diseases, contact-transmitted diseases, and arboviruses. The estimated increases in expected incidence—around +19\%, +27\%, and +9\%, respectively, in high-morbidity villages-emphasize the information loss due to spatial aggregation and demonstrate the importance of detailed modeling for hotspot detection.
+For contact-transmitted diseases, positive associations were identified for the waterborne/contact-disease profile (H1), low-typhoid profile (H2), and waste-management/low-typhoid profile (W1). The evidence for H2 and W1 was marginal, as the lower limits of their 95\% credible intervals were close to zero. Moreover, these profiles represent composite municipal characteristics rather than direct individual exposures, and their coefficients should not be interpreted causally. The particularly large H1 coefficient and its wide credible interval indicate substantial uncertainty, possibly arising from sparse cases, influential municipalities, collinearity, or the limited number of municipalities relative to the number of model parameters.
 
-Third, even when fixed effects were not significant, the spatial random effects revealed hidden territorial patterns, reshaping the risk surface and identifying clusters that would remain unseen with non-spatial methods. This shows that, in small-area epidemiology, spatial structure is a key source of information.
+An additional concern is that some health-related profiles were constructed partly from disease-occurrence variables. Using such profiles to explain related disease outcomes may introduce circularity because part of the outcome information may already be represented in the explanatory variables. Associations involving H1, H2, and W1 should therefore be regarded primarily as descriptive. Future analyses should construct explanatory profiles using variables that are upstream of disease occurrence, such as housing conditions, population density, access to water and sanitation, waste collection, healthcare accessibility, and socioeconomic conditions.
 
-From a public health standpoint, the proposed framework serves as a valuable tool for identifying priority areas for intervention, improving surveillance, and using limited resources more effectively. In areas facing environmental risks, infrastructure gaps, and co-circulating infectious diseases, these modeling strategies can support evidence-based planning.
+For vector-borne diseases, none of the municipal-profile coefficients had a 95\% credible interval that excluded zero, although the posterior maps showed excess risk in northern and southern municipalities. Previous surveys in Mayotte found that chikungunya and dengue exposure was associated with socioeconomic disadvantage, limited education, precarious housing, and inadequate access to household water and sanitation \cite{sissoko2008seroprevalence,ortu2023long}. The absence of clear associations in the present analysis may reflect the small number of municipalities, the use of aggregated profiles, and the lack of direct environmental and entomological measurements.
 
-Several limitations exist, including the small number of spatial units, reliance on correlation-based covariate selection, and lack of explicit spatio-temporal dynamics. Future research could expand this work to include adaptable regularization strategies for high-dimensional territorial indicators.
+Mayotte supports several important mosquito-vector species, including Aedes aegypti, Aedes albopictus, Anopheles gambiae, and Culex quinquefasciatus \cite{pocquet2014insecticide}. Local vector abundance may depend on rainfall, temperature, vegetation, water-storage practices, artificial containers, land use, and vector-control activities. These factors were not measured directly in the present analysis. Moreover, combining different vector-borne diseases may obscure disease-specific associations because these diseases involve different vectors, reservoirs, seasonal patterns, and transmission processes.
 
-In summary, this study shows that hierarchical Bayesian spatial modeling, combined with structured territorial feature engineering, provides a statistically sound and practically useful framework for estimating infectious disease risk in small-area contexts. By moving beyond unstable basic ratios and utilizing spatial dependence and uncertainty measurement, it allows for a more accurate understanding of spatial epidemiological risk.
+The contrasting maps indicate that infectious-disease risk in Mayotte does not follow a single geographical gradient. Waterborne and contact-transmitted diseases showed overlapping concentrations of excess risk in Bandraboua, Tsingoni, Mamoudzou, and Ouangani, while Koungou was additionally classified as high risk for waterborne diseases. Vector-borne diseases showed a different north--south pattern. These contrasts suggest that disease-specific environmental, entomological, and transmission processes may be involved. Residual spatial patterns may also reflect geographical differences in healthcare access, surveillance, reporting, diagnostic practices, and population mobility rather than transmission alone.
+
+Posterior exceedance probabilities provide an interpretable summary of the evidence regarding municipal risk. In this study, municipalities were classified as high risk when
+\(P(\mathrm{RR}_i>1\mid\boldsymbol{Y})>0.80\), low risk when
+\(P(\mathrm{RR}_i>1\mid\boldsymbol{Y})<0.20\), and inconclusive otherwise. These thresholds represent decision criteria rather than conventional statistical significance levels. Municipalities close to a threshold may receive different classifications despite having similar posterior probabilities. The continuous exceedance probabilities and posterior relative-risk estimates should therefore remain the primary quantities for interpretation, with the categorical classifications used as supplementary summaries.
+
+Several limitations should be acknowledged. First, only 17 municipalities were included, limiting the information available for estimating multiple fixed and random effects and reducing the precision of the profile coefficients. Second, municipal aggregation introduces the possibility of ecological bias and obscures potentially important within-municipality heterogeneity. Associations observed at the municipal level cannot therefore be assumed to apply to individuals. Third, reported cases may be affected by under-reporting and geographical differences in healthcare access, diagnostic practices, and surveillance intensity. Fourth, the models were spatial rather than spatiotemporal and consequently did not capture outbreaks, seasonality, temporal changes in exposure, or changes in reporting practices. Fifth, uncertainty arising from the principal component analysis and hierarchical clustering procedures was not propagated through the Bayesian spatial models. The municipal profiles were instead treated as fixed, known covariates. Finally, the Poisson observation model may be inadequate if substantial residual overdispersion remains after accounting for the unstructured random effect or if the data contain more zero counts than the fitted model can accommodate.
+
+Despite these limitations, the proposed framework combines territorial profiling, spatial smoothing, covariate analysis, and probabilistic risk classification in a coherent approach for small-area surveillance. Future work should consider disease-specific spatiotemporal models, construct explanatory variables independently of disease outcomes, and incorporate household, climatic, environmental, entomological, healthcare-access, and mobility data. Sensitivity analyses using alternative prior distributions, observation models, neighbourhood structures, and exceedance-probability thresholds would help assess the robustness of the findings. Validation using additional years and independent data would also be necessary before the posterior classifications could be used to support the formal allocation of public-health resources.
+
+\section*{Conclusion}
+\label{sec:conclusion}
+
+This study developed a hierarchical Bayesian framework for estimating infectious-disease risk across the 17 municipalities of Mayotte. By integrating territorial profiling, dimensionality reduction, and BYM2 spatial modelling, the framework addresses some of the difficulties associated with small populations, rare disease events, and unstable direct risk estimates. The resulting posterior relative risks account for both spatially structured and unstructured municipal variation, while the exceedance probabilities quantify the posterior evidence that municipal risk is above the reference value of one.
+
+The analysis revealed distinct geographical patterns across the three disease groups. Waterborne and contact-transmitted diseases showed overlapping concentrations of excess risk in Bandraboua, Tsingoni, Mamoudzou, and Ouangani, with Koungou additionally classified as high risk for waterborne diseases. Vector-borne diseases displayed a contrasting pattern, with excess risk in northern and southern municipalities and lower risk across much of central Mayotte. These differences indicate that the geographical distribution of infectious diseases in Mayotte cannot be summarized by a single territorial gradient. However, the observed patterns may reflect not only transmission processes and environmental conditions but also healthcare access, surveillance, reporting, diagnostic practices, population mobility, and other unmeasured factors.
+
+The municipal profiles provided only a partial explanation for the observed variation. No clear fixed-effect associations were identified for waterborne or vector-borne diseases after accounting for residual spatial and unstructured heterogeneity. For contact-transmitted diseases, H1, H2, and W1 were positively associated with municipal risk, although the evidence for H2 and W1 was marginal and the estimates were accompanied by considerable uncertainty. Furthermore, because the profiles represent composite ecological characteristics and some were constructed partly from disease-occurrence variables, these associations should be regarded as descriptive rather than causal. The remaining geographical variation may reflect factors that were not measured directly, including local environmental conditions, vector abundance, housing quality, population mobility, healthcare accessibility, diagnostic practices, and surveillance intensity.
+
+An important practical contribution of the analysis is the distinction between estimated relative risk and the strength of posterior evidence. Municipalities with high posterior mean relative risks do not necessarily have strong evidence of excess risk when posterior uncertainty is substantial. Exceedance-probability classifications can therefore help distinguish municipalities with relatively clear evidence of high or low risk from those for which the available data remain inconclusive. Nevertheless, these classifications should not be treated as automatic intervention rules. They are most informative when considered alongside the continuous posterior probabilities, relative-risk estimates, reported case counts, credible intervals, local epidemiological knowledge, surveillance quality, intervention feasibility, and available public-health resources.
+
+The framework provides a consistent basis for comparing disease groups with different transmission pathways and for identifying municipalities where enhanced surveillance or further epidemiological investigation may be warranted. Future work should extend the analysis to individual diseases when sufficient data are available and should construct explanatory variables independently of disease outcomes. Incorporating temporal variation, household-level conditions, climatic and entomological indicators, healthcare accessibility, and population mobility could improve the explanation of municipal risk. Sensitivity analyses using alternative prior distributions, observation models, neighbourhood structures, and classification thresholds would also help evaluate the robustness of the findings.
+
+Overall, hierarchical Bayesian spatial modelling provides a coherent approach for moving beyond unstable descriptive ratios and for characterizing both the magnitude and uncertainty of infectious-disease risk in Mayotte. Although the present findings should be interpreted cautiously and require validation using additional data, the framework offers a useful foundation for evidence-informed surveillance, targeted epidemiological investigation, and the support of public-health planning in Mayotte and other small-area, data-limited settings.
+
 
 \section*{Supporting information} 
 \label{sec:Supporting information}
 
 Additional materials, such as supplementary figures and tables, and the complete R code used for the analyses, are available in the \href{https://github.com/MJG-97/Spatial-Risk-Modeling-for-PLOS}{GitHub} repository associated with this project. The repository ensures full reproducibility of the results presented in this study.
 
-\section*{Acknowledgments} \label{sec:Acknowledgments}
-We thank all of the people involved in this work. 
 
 \nolinenumbers
-\section*{Appendix}
-% \begin{table}[htbp]
-% \centering
-% \caption{Interpretation guide for discriminant variables}
-% \label{tab:variables discriminantes}
-% \begin{tabular}{p{5cm} p{6cm}}
-% \toprule
-% \textbf{Discriminant Variable} & \textbf{Interpretation} \\
-% \midrule
-% vd.socio1 & Municipalities characterized by high health vulnerabilities. \\
-% vd.socio2 & Municipalities with well-developed health infrastructures. \\
-% vd.sante1 & Municipalities exposed to notifiable infectious diseases and benefiting from strong access to medical services. \\
-% vd.sante2 & Municipalities with a high number of diphtheria cases (or a high number of typhoid cases when values are low). \\
-% vd.hydrique1 & Municipalities with limited access to basic health infrastructure. \\
-% vd.hydrique2 & Municipalities characterized by a high number of physiotherapists, dentists, and private nurses. \\
-% vd.hydrique3 & Municipalities with a high number of typhoid cases and substantial access to private specialist doctors. \\
-% vd.moustique1 & Municipalities with strong access to health specialists and a high number of vector diseases. \\
-% vd.moustique2 & Municipalities benefiting from strong access to private specialist doctors. \\
-% \bottomrule
-% \end{tabular}
-% \end{table}
 
-\begin{table}[htbp]
-\centering
-\caption{Interpretation guide for discriminant variables (villages and municipalities)}
-\label{tab:variables discriminantes villages communes}
-\begin{tabular}{p{5cm} p{6cm}}
-\toprule
-\textbf{Discriminant Variable} & \textbf{Interpretation} \\
-\midrule
-vd.socio\_village1 & villages characterized by modern housing and high population density \\
-vd.socio\_village2 &  villages characterized by ancient housing and high population density \\
-vd.sante\_village1 &  villages characterized by high overall disease\\
-vd.sante\_village2 &  villages characterized by vector-borne diseases (malaria) \\
-vd.hydrique\_village1 &  villages characterized by effective waste management and low typhoid risk 
-\\
-vd.hydrique\_village2 &  villages characterized by effective good number of garbage bin
-and high typhoid risk \\
-vd.socio\_commune1 &  Municipalities characterized by high population density and diverse housing types \\
-vd.socio\_commune2 & Municipalities characterized by effective waste management  \\
-vd.sante\_commune1 & Municipalities characterized by waterborne and contact diseases  \\
-vd.sante\_commune2 &  Municipalities characterized by low typhoid prevalence \\
-vd.hydrique\_commune1 &  villages characterized by effective waste management and low typhoid risk \\
-vd.hydrique\_commune2 &  villages characterized by effective good number of garbage bin
-and high typhoid risk\\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\newpage
-\nocite{*}
 \bibliography{references}
 
 
 \end{document}
-
